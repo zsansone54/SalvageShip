@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ctisqj4bctd0y" path="res://src/menus/replicator/replicator.gd" id="5_okkyg"]
 [ext_resource type="PackedScene" uid="uid://c735llkmmmqvm" path="res://assets/custom/player_ship.glb" id="6_yarin"]
 [ext_resource type="PackedScene" uid="uid://baw7fegkr2mpv" path="res://assets/custom/cargo_ship.glb" id="7_jhw8o"]
+[ext_resource type="PackedScene" uid="uid://cimrehjf5hppt" path="res://blender/cargo_ship_interior_v3.glb" id="8_n7s5x"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yqjtg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -198,6 +199,7 @@ transform = Transform3D(1, 0, 0, 0, 0.73727727, -0.6755901, 0, 0.6755901, 0.7372
 shape = SubResource("BoxShape3D_yarin")
 
 [node name="CargoShip" type="Node3D" parent="." unique_id=73756451]
+visible = false
 
 [node name="CargoShipModelInside" parent="CargoShip" unique_id=2006121197 instance=ExtResource("7_jhw8o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.446129)
@@ -239,6 +241,9 @@ shape = SubResource("ConcavePolygonShape3D_etvrb")
 [node name="EngineRoomStaircaseCollision" type="CollisionShape3D" parent="CargoShip/CargoShipCollision" unique_id=256233713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.446129)
 shape = SubResource("ConcavePolygonShape3D_xniy2")
+
+[node name="cargo_ship_interior_v3" parent="." unique_id=1015230176 instance=ExtResource("8_n7s5x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -27.728401)
 
 [editable path="PlayerShip/ShipModel"]
 [editable path="CargoShip/CargoShipModelInside"]
