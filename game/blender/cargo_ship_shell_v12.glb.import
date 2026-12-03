@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b4lrns0ihn3um"
-path="res://.godot/imported/cargo_ship_plain_interior_v6.glb-316f10f01a649eeb4277717eebd65a4a.scn"
+uid="uid://s6b8uork1hkx"
+path="res://.godot/imported/cargo_ship_shell_v12.glb-e5ae4552edad564df3d4abccc2bd419d.scn"
 
 [deps]
 
-source_file="res://blender/cargo_ship_plain_interior_v6.glb"
-dest_files=["res://.godot/imported/cargo_ship_plain_interior_v6.glb-316f10f01a649eeb4277717eebd65a4a.scn"]
+source_file="res://blender/cargo_ship_shell_v12.glb"
+dest_files=["res://.godot/imported/cargo_ship_shell_v12.glb-e5ae4552edad564df3d4abccc2bd419d.scn"]
 
 [params]
 
