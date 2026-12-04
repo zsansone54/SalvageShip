@@ -2,11 +2,17 @@ extends Control
 
 
 @onready var slide_container = $CenterContainer
-@onready var credits_label = $CenterContainer/Panel/MarginContainer/VBoxContainer/CreditsLabel
-@onready var upgrade_purchase_list = $CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradePurchaseList
-@onready var close_button = $CenterContainer/Panel/MarginContainer/VBoxContainer/CloseButton
+@onready var credits_label = \
+	$CenterContainer/Panel/MarginContainer/VBoxContainer/CreditsLabel
+@onready var upgrade_purchase_list = \
+	$CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradePurchaseList
+@onready var close_button = \
+	$CenterContainer/Panel/MarginContainer/VBoxContainer/CloseButton
 
 var station_animation: AnimationPlayer
+var is_closing := false
+
+
 func _ready() -> void:
 	hide()
 
@@ -16,20 +22,34 @@ func _ready() -> void:
 
 
 func open_menu(animation: AnimationPlayer = null) -> void:
+	if visible or is_closing:
+		return
+
 	station_animation = animation
 	refresh_menu()
 
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	slide_container.slide_in()
+
+	# Allow the dynamically created upgrade rows to finish laying out.
+	await get_tree().process_frame
+
+	if visible:
+		slide_container.slide_in()
 
 
 func close_menu() -> void:
-	var close_tween = slide_container.slide_out()
+	if not visible or is_closing:
+		return
+
+	is_closing = true
+
+	var close_tween: Tween = slide_container.slide_out()
 	await close_tween.finished
 
 	hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	is_closing = false
 
 
 func refresh_menu() -> void:
