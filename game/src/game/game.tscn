@@ -8,9 +8,11 @@
 [ext_resource type="Script" uid="uid://ctisqj4bctd0y" path="res://src/menus/replicator/replicator.gd" id="5_okkyg"]
 [ext_resource type="PackedScene" uid="uid://ct0q2f5nipcab" path="res://assets/custom/Replicator.glb" id="7_clwl7"]
 [ext_resource type="PackedScene" uid="uid://ffyl2ve0yqnq" path="res://assets/custom/cargo_ship_shell_v12.glb" id="7_jhw8o"]
+[ext_resource type="PackedScene" uid="uid://8ew0gtekx5mc" path="res://assets/custom/engine_core.glb" id="8_4r86i"]
 [ext_resource type="PackedScene" uid="uid://c7fxfjowno02h" path="res://assets/custom/PlayerShip.glb" id="9_6kr85"]
 [ext_resource type="PackedScene" uid="uid://j0v15r5o1q1r" path="res://assets/custom/ShipWallLight.glb" id="9_l5jlt"]
 [ext_resource type="PackedScene" uid="uid://2iu5ukkejo43" path="res://assets/custom/CopperWire.glb" id="10_clwl7"]
+[ext_resource type="PackedScene" uid="uid://beam70os4lfx7" path="res://assets/custom/engine_cut_cartridge.glb" id="10_x1f1g"]
 [ext_resource type="PackedScene" uid="uid://vl7c7yoallj8" path="res://assets/custom/Crate.glb" id="11_7r0dx"]
 [ext_resource type="PackedScene" uid="uid://cwa0myiisj03l" path="res://assets/custom/PressureCanister.glb" id="12_htx8b"]
 [ext_resource type="PackedScene" uid="uid://narn55o2tf1g" path="res://assets/custom/CoolantFilter.glb" id="13_ueio8"]
@@ -47,6 +49,12 @@ size = Vector3(1.0289001, 1.6768646, 0.46777344)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gcfin"]
 size = Vector3(1.040863, 2.4433708, 0.87335205)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nqe2j"]
+size = Vector3(5.4553223, 14.382935, 3.5038452)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nras4"]
+size = Vector3(1.866272, 1.3908691, 0.76416016)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s7ls6"]
 size = Vector3(0.9053345, 0.4048767, 0.8882446)
@@ -139,6 +147,27 @@ shape = SubResource("BoxShape3D_gcfin")
 
 [node name="CargoShip" parent="." unique_id=1482845142 instance=ExtResource("7_jhw8o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30.609776)
+
+[node name="Engine" type="StaticBody3D" parent="CargoShip" unique_id=1877151400]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Engine" unique_id=287846553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25061035, 6.6914673, -63.424953)
+shape = SubResource("BoxShape3D_nqe2j")
+
+[node name="EngineAssembly" type="Node3D" parent="CargoShip/Engine" unique_id=396013048]
+
+[node name="engine_core" parent="CargoShip/Engine/EngineAssembly" unique_id=609619316 instance=ExtResource("8_4r86i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -63.28741)
+
+[node name="CutCartrdige" type="StaticBody3D" parent="CargoShip/Engine/EngineAssembly/engine_core" unique_id=1914055331 groups=["plasma_cuttable", "salvageable"]]
+script = ExtResource("3_gcj3a")
+
+[node name="engine_cut_cartridge" parent="CargoShip/Engine/EngineAssembly/engine_core/CutCartrdige" unique_id=1380779670 instance=ExtResource("10_x1f1g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5087278, 1.4451675)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Engine/EngineAssembly/engine_core/CutCartrdige" unique_id=307113818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0965271, 1.6484008, 1.6056366)
+shape = SubResource("BoxShape3D_nras4")
 
 [node name="PlayerShip" parent="." unique_id=1671822920 instance=ExtResource("9_6kr85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006720662, -0.5808008, 16.18129)
@@ -252,7 +281,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate" unique_id=137550336 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate/Crate/SalvageCrate" parent_id_path=PackedInt32Array(137550336, 411684520) index="6" unique_id=791211518]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate/Crate/SalvageCrate" parent_id_path=PackedInt32Array(137550336, 433420137) index="6" unique_id=31586736]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate" unique_id=928218785]
@@ -267,7 +296,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate2" unique_id=25528452 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate2/Crate/SalvageCrate" parent_id_path=PackedInt32Array(25528452, 411684520) index="6" unique_id=791211518]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate2/Crate/SalvageCrate" parent_id_path=PackedInt32Array(25528452, 433420137) index="6" unique_id=31586736]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate2" unique_id=1626049299]
@@ -282,7 +311,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate3" unique_id=557819000 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate3/Crate/SalvageCrate" parent_id_path=PackedInt32Array(557819000, 411684520) index="6" unique_id=791211518]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate3/Crate/SalvageCrate" parent_id_path=PackedInt32Array(557819000, 433420137) index="6" unique_id=31586736]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate3" unique_id=1956305216]
@@ -354,7 +383,7 @@ salvage_id = 6
 [node name="PowerCartridge" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge" unique_id=335742925 instance=ExtResource("14_cvpot")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(335742925, 59942552) index="1" unique_id=775115942]
+[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(335742925, 1524768584) index="1" unique_id=1882366971]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge" unique_id=114901935]
@@ -370,7 +399,7 @@ salvage_id = 6
 [node name="PowerCartridge" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2" unique_id=1003967856 instance=ExtResource("14_cvpot")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1003967856, 59942552) index="1" unique_id=775115942]
+[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1003967856, 1524768584) index="1" unique_id=1882366971]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2" unique_id=134548005]
@@ -388,7 +417,7 @@ salvage_id = 7
 [node name="RelayModule" parent="SalvagePickups/RelayModulePickups/RelayModule" unique_id=447956856 instance=ExtResource("15_l5jlt")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(447956856, 922841660) index="5" unique_id=2086858288]
+[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(447956856, 602076289) index="5" unique_id=336635894]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule" unique_id=2009356180]
@@ -404,7 +433,7 @@ salvage_id = 7
 [node name="RelayModule" parent="SalvagePickups/RelayModulePickups/RelayModule2" unique_id=1659499748 instance=ExtResource("15_l5jlt")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule2/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1659499748, 922841660) index="5" unique_id=2086858288]
+[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule2/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1659499748, 602076289) index="5" unique_id=336635894]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule2" unique_id=585443959]
