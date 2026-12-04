@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c7fxfjowno02h"
-path="res://.godot/imported/PlayerShip_Detailed.glb-c6de266a978d819c91c4dfea4d273158.scn"
+uid="uid://c3am587n7gh7g"
+path="res://.godot/imported/HydraulicPump.glb-af8367952791d0ce22306db52d79c710.scn"
 
 [deps]
 
-source_file="res://blender/PlayerShip_Detailed.glb"
-dest_files=["res://.godot/imported/PlayerShip_Detailed.glb-c6de266a978d819c91c4dfea4d273158.scn"]
+source_file="res://assets/custom/HydraulicPump.glb"
+dest_files=["res://.godot/imported/HydraulicPump.glb-af8367952791d0ce22306db52d79c710.scn"]
 
 [params]
 

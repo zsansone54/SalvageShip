@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cwa0myiisj03l"
-path="res://.godot/imported/02_PressureCanister.glb-a5fb88a0cc9ab44cd98486e961d9bdf4.scn"
+uid="uid://ffyl2ve0yqnq"
+path="res://.godot/imported/cargo_ship_shell_v12.glb-1cf971746f4d644d1399a9e1ace41d35.scn"
 
 [deps]
 
-source_file="res://blender/02_PressureCanister.glb"
-dest_files=["res://.godot/imported/02_PressureCanister.glb-a5fb88a0cc9ab44cd98486e961d9bdf4.scn"]
+source_file="res://assets/custom/cargo_ship_shell_v12.glb"
+dest_files=["res://.godot/imported/cargo_ship_shell_v12.glb-1cf971746f4d644d1399a9e1ace41d35.scn"]
 
 [params]
 

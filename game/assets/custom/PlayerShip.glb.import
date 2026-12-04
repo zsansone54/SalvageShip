@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://djbj8p2v858lb"
-path="res://.godot/imported/Power_Cartridge.glb-c885ad0a27e642cb201ba9fd589efb2b.scn"
+uid="uid://c7fxfjowno02h"
+path="res://.godot/imported/PlayerShip.glb-ea92dd4f331f1d87a2bcecbeae600685.scn"
 
 [deps]
 
-source_file="res://blender/Power_Cartridge.glb"
-dest_files=["res://.godot/imported/Power_Cartridge.glb-c885ad0a27e642cb201ba9fd589efb2b.scn"]
+source_file="res://assets/custom/PlayerShip.glb"
+dest_files=["res://.godot/imported/PlayerShip.glb-ea92dd4f331f1d87a2bcecbeae600685.scn"]
 
 [params]
 

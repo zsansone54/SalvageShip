@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c735llkmmmqvm"
-path="res://.godot/imported/player_ship.glb-165d2df7c026e545bed90719bcbfd6c2.scn"
+uid="uid://narn55o2tf1g"
+path="res://.godot/imported/CoolantFilter.glb-2fa8a6619ae2965729cbc8d078b8ff0e.scn"
 
 [deps]
 
-source_file="res://assets/custom/player_ship.glb"
-dest_files=["res://.godot/imported/player_ship.glb-165d2df7c026e545bed90719bcbfd6c2.scn"]
+source_file="res://assets/custom/CoolantFilter.glb"
+dest_files=["res://.godot/imported/CoolantFilter.glb-2fa8a6619ae2965729cbc8d078b8ff0e.scn"]
 
 [params]
 

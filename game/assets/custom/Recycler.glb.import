@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://lvrj7o6c2vkq"
-path="res://.godot/imported/Recycler_Animated.glb-eaf083c187a8a464889c40d262265a98.scn"
+path="res://.godot/imported/Recycler.glb-f1cc3ebf35bb4ca83b50196927be58f9.scn"
 
 [deps]
 
-source_file="res://assets/custom/Recycler_Animated.glb"
-dest_files=["res://.godot/imported/Recycler_Animated.glb-eaf083c187a8a464889c40d262265a98.scn"]
+source_file="res://assets/custom/Recycler.glb"
+dest_files=["res://.godot/imported/Recycler.glb-f1cc3ebf35bb4ca83b50196927be58f9.scn"]
 
 [params]
 

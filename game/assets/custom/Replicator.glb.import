@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ffyl2ve0yqnq"
-path="res://.godot/imported/cargo_ship_shell_v12.glb-e5ae4552edad564df3d4abccc2bd419d.scn"
+uid="uid://ct0q2f5nipcab"
+path="res://.godot/imported/Replicator.glb-9ef7f70fb8ac5e2e717cef55ce06e2a2.scn"
 
 [deps]
 
-source_file="res://blender/cargo_ship_shell_v12.glb"
-dest_files=["res://.godot/imported/cargo_ship_shell_v12.glb-e5ae4552edad564df3d4abccc2bd419d.scn"]
+source_file="res://assets/custom/Replicator.glb"
+dest_files=["res://.godot/imported/Replicator.glb-9ef7f70fb8ac5e2e717cef55ce06e2a2.scn"]
 
 [params]
 

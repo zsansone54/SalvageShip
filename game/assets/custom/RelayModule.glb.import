@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://budr23nwgptip"
-path="res://.godot/imported/player_ship.glb-53b5d783d29f8c4ee528427dbfd1a49c.scn"
+uid="uid://dwsitmi70ool5"
+path="res://.godot/imported/RelayModule.glb-77bae0c3796ac80586f53a8488e8e9a6.scn"
 
 [deps]
 
-source_file="res://blender/player_ship.glb"
-dest_files=["res://.godot/imported/player_ship.glb-53b5d783d29f8c4ee528427dbfd1a49c.scn"]
+source_file="res://assets/custom/RelayModule.glb"
+dest_files=["res://.godot/imported/RelayModule.glb-77bae0c3796ac80586f53a8488e8e9a6.scn"]
 
 [params]
 

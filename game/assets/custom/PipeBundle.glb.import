@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://narn55o2tf1g"
-path="res://.godot/imported/Coolant_Filter.glb-b7f8baf5445c1e8a277c5924ad17bd49.scn"
+uid="uid://c7pq4ob4xcb1g"
+path="res://.godot/imported/PipeBundle.glb-3a1739ad87113b2d12989d699b3d2a3d.scn"
 
 [deps]
 
-source_file="res://blender/Coolant_Filter.glb"
-dest_files=["res://.godot/imported/Coolant_Filter.glb-b7f8baf5445c1e8a277c5924ad17bd49.scn"]
+source_file="res://assets/custom/PipeBundle.glb"
+dest_files=["res://.godot/imported/PipeBundle.glb-3a1739ad87113b2d12989d699b3d2a3d.scn"]
 
 [params]
 

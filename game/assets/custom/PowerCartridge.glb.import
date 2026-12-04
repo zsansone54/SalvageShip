@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bsfj6p6tbqi8o"
-path="res://.godot/imported/06_BrokenLoaderArm.glb-0e68d79d4d57f26b93aab44e480c290f.scn"
+uid="uid://djbj8p2v858lb"
+path="res://.godot/imported/PowerCartridge.glb-72db2379ee235d5a36d14bf2231b9a98.scn"
 
 [deps]
 
-source_file="res://blender/06_BrokenLoaderArm.glb"
-dest_files=["res://.godot/imported/06_BrokenLoaderArm.glb-0e68d79d4d57f26b93aab44e480c290f.scn"]
+source_file="res://assets/custom/PowerCartridge.glb"
+dest_files=["res://.godot/imported/PowerCartridge.glb-72db2379ee235d5a36d14bf2231b9a98.scn"]
 
 [params]
 
