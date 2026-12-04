@@ -1,5 +1,6 @@
 extends Node
 
+const ENGINE_CARTRIDGE_ID := 10
 
 var game_data: Dictionary
 var credits: int
@@ -54,15 +55,34 @@ func try_add_salvage(salvage_id: int) -> bool:
 	return true
 
 
-func recycle_inventory() -> void:
-	for salvage_id in inventory:
-		credits += get_salvage_data(salvage_id)["credit_value"]
+func can_recycle_salvage(salvage_id: int) -> bool:
+	return salvage_id != ENGINE_CARTRIDGE_ID
 
-	inventory.clear()
-	inventory_used = 0
+
+func recycle_inventory() -> bool:
+	var kept_items: Array[int] = []
+	var kept_capacity := 0
+	var payout := 0
+
+	for salvage_id in inventory:
+		var item := get_salvage_data(salvage_id)
+
+		if can_recycle_salvage(salvage_id):
+			payout += int(item["credit_value"])
+		else:
+			kept_items.append(salvage_id)
+			kept_capacity += int(item["inventory_size"])
+
+	if kept_items.size() == inventory.size():
+		return false
+
+	inventory = kept_items
+	inventory_used = kept_capacity
+	credits += payout
 
 	credits_changed.emit(credits)
 	inventory_changed.emit(inventory_used, inventory_capacity)
+	return true
 
 
 func try_purchase_upgrade(upgrade_id: int) -> bool:
@@ -102,6 +122,7 @@ func set_mouse_sensitivity(new_sensitivity: float) -> void:
 	mouse_sensitivity = clampf(new_sensitivity, 0.001, 0.020)
 	mouse_sensitivity_changed.emit(mouse_sensitivity)
 
+
 func has_upgrade(upgrade_name: String) -> bool:
 	var upgrades = game_data["upgrades"]
 
@@ -112,3 +133,14 @@ func has_upgrade(upgrade_name: String) -> bool:
 			return upgrade_levels[upgrade_id] > 0
 
 	return false
+
+func consume_engine_cartridge() -> bool:
+	var index := inventory.find(ENGINE_CARTRIDGE_ID)
+	if index == -1:
+		return false
+
+	var item := get_salvage_data(ENGINE_CARTRIDGE_ID)
+	inventory.remove_at(index)
+	inventory_used -= int(item["inventory_size"])
+	inventory_changed.emit(inventory_used, inventory_capacity)
+	return true

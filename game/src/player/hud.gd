@@ -11,6 +11,7 @@ extends CanvasLayer
 @onready var replicator_menu = $ReplicatorMenu
 @onready var pause_menu = $PauseMenu
 @onready var tutorial_popup = $TutorialPopup
+@onready var win_menu = $WinMenu
 
 func _ready() -> void:
 	pause_menu.tutorial_requested.connect(_open_tutorial_from_pause)
@@ -67,7 +68,13 @@ func toggle_pause_menu() -> void:
 
 
 func is_menu_open() -> bool:
-	return recycler_menu.visible or replicator_menu.visible or pause_menu.visible
+	return (
+		recycler_menu.visible
+		or replicator_menu.visible
+		or pause_menu.visible
+		or tutorial_popup.visible
+		or win_menu.visible
+	)
 
 func _open_initial_tutorial() -> void:
 	if tutorial_popup.should_open_automatically():
@@ -82,3 +89,7 @@ func _open_tutorial_from_pause() -> void:
 func _on_tutorial_closed(return_to_pause_menu: bool) -> void:
 	if return_to_pause_menu:
 		pause_menu.reopen_after_tutorial()
+
+func open_win_menu() -> void:
+	hideui()
+	win_menu.open_menu()

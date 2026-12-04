@@ -7,6 +7,8 @@ extends Control
 @onready var close_button = $CenterContainer/Panel/MarginContainer/VBoxContainer/ButtonRow/CloseButton
 
 var station_animation: AnimationPlayer
+
+
 func _ready() -> void:
 	hide()
 
@@ -33,28 +35,33 @@ func close_menu() -> void:
 
 func populate_inventory_list() -> void:
 	for child in inventory_list.get_children():
+		inventory_list.remove_child(child)
 		child.queue_free()
 
 	var item_counts: Dictionary = {}
 	var total_value := 0
+	var has_recyclable_items := false
 
 	for salvage_id in GameManager.inventory:
 		item_counts[salvage_id] = item_counts.get(salvage_id, 0) + 1
 
 	for salvage_id in item_counts:
-		var item_data = GameManager.get_salvage_data(salvage_id)
+		var item_data := GameManager.get_salvage_data(salvage_id)
 		var quantity: int = item_counts[salvage_id]
-		var item_value: int = item_data["credit_value"]
+		var details := "Reserved for ship repair"
 
-		total_value += item_value * quantity
+		if GameManager.can_recycle_salvage(salvage_id):
+			var value := int(item_data["credit_value"]) * quantity
+			total_value += value
+			has_recyclable_items = true
+			details = "%d Credits" % value
 
 		var item_label := Label.new()
-		item_label.text = "%s x%d — %d Credits" % [
+		item_label.text = "%s x%d — %s" % [
 			item_data["display_name"],
 			quantity,
-			item_value * quantity
+			details
 		]
-
 		inventory_list.add_child(item_label)
 
 	if item_counts.is_empty():
@@ -63,14 +70,13 @@ func populate_inventory_list() -> void:
 		inventory_list.add_child(empty_label)
 
 	total_value_label.text = "Total Value: %d Credits" % total_value
-	recycle_all_button.disabled = item_counts.is_empty()
+	recycle_all_button.disabled = not has_recyclable_items
 
 
 func _on_recycle_all_pressed() -> void:
-	if GameManager.inventory.is_empty():
+	if not GameManager.recycle_inventory():
 		return
 
-	GameManager.recycle_inventory()
 	if is_instance_valid(station_animation):
 		station_animation.stop()
 		station_animation.play("recycle_once")

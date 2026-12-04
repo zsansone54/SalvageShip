@@ -1,6 +1,5 @@
 extends CharacterBody3D
 
-
 var input_direction: Vector2
 var speed: float = 8.0
 var hold_target: Node = null
@@ -15,6 +14,7 @@ var hold_progress: float = 0.0
 @onready var interaction_raycast = $Head/Camera3D/InteractionRaycast
 @onready var hud = $Hud
 @onready var flashlight: SpotLight3D = $Head/Camera3D/Flashlight
+
 
 func _ready() -> void:
 	mouse_sensitivity = GameManager.mouse_sensitivity
@@ -33,13 +33,13 @@ func _input(event: InputEvent) -> void:
 
 	if hud.is_menu_open():
 		return
-	
+
 	if event.is_action_pressed("flashlight"):
 		if GameManager.has_upgrade("flashlight"):
 			flashlight.visible = not flashlight.visible
 
 		return
-	
+
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		head.rotate_y(-event.relative.x * mouse_sensitivity)
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -98,13 +98,12 @@ func _physics_process(delta: float) -> void:
 
 	if aimed_target.is_in_group("salvageable"):
 		handle_salvage_interaction(aimed_target, delta)
-
 	elif aimed_target.is_in_group("recycler"):
 		handle_recycler_interaction(aimed_target, delta)
-
 	elif aimed_target.is_in_group("replicator"):
 		handle_replicator_interaction(aimed_target, delta)
-
+	elif aimed_target.is_in_group("repair_console"):
+		handle_repair_interaction(aimed_target, delta)
 	else:
 		hud.hideui()
 		hold_target = null
@@ -114,7 +113,15 @@ func _physics_process(delta: float) -> void:
 func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
 	var interaction_message := "Hold E to dismantle"
 
-	if aimed_target.is_in_group("pickupable"):
+	if aimed_target.get("salvage_id") == GameManager.ENGINE_CARTRIDGE_ID:
+		if not GameManager.has_upgrade("plasma_cutter"):
+			hold_target = null
+			hold_progress = 0.0
+			hud.showui("Requires Plasma Cutter", 0.0)
+			return
+
+		interaction_message = "Hold E to cut free"
+	elif aimed_target.is_in_group("pickupable"):
 		interaction_message = "Hold E to pick up"
 
 	if aimed_target != hold_target:
@@ -198,3 +205,41 @@ func handle_replicator_interaction(aimed_target: Node, delta: float) -> void:
 
 func _on_mouse_sensitivity_changed(new_sensitivity: float) -> void:
 	mouse_sensitivity = new_sensitivity
+
+func handle_repair_interaction(target: Node, delta: float) -> void:
+	if target.get("repaired"):
+		hold_target = null
+		hold_progress = 0.0
+		hud.showui("Ship already repaired", 0.0)
+		return
+
+	if not GameManager.inventory.has(GameManager.ENGINE_CARTRIDGE_ID):
+		hold_target = null
+		hold_progress = 0.0
+		hud.showui("Requires Engine Service Cartridge", 0.0)
+		return
+
+	if hold_target != target:
+		hold_target = target
+		hold_progress = 0.0
+
+	var repair_time := maxf(float(target.get("repair_time")), 0.01)
+
+	if Input.is_action_pressed("interact"):
+		hold_progress += delta
+	else:
+		hold_progress = 0.0
+
+	hud.showui(
+		"Hold E to install cartridge",
+		minf(hold_progress / repair_time, 1.0) * 100.0
+	)
+
+	if hold_progress < repair_time:
+		return
+
+	hold_target = null
+	hold_progress = 0.0
+
+	if target.call("interact"):
+		hud.open_win_menu()

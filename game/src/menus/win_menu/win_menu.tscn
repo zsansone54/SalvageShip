@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bhtw3kypyhc0t"]
+
+[ext_resource type="Script" uid="uid://dey0yxwl2s0j4" path="res://src/menus/win_menu/win_menu.gd" id="1_i3a5x"]
+
+[node name="WinMenu" type="Control" unique_id=1188925204]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i3a5x")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=2055557751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.53333336)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=848596183]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -127.5
+offset_top = -60.0
+offset_right = 127.5
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=1676950906]
+custom_minimum_size = Vector2(500, 420)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel" unique_id=2078632825]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer" unique_id=1770162486]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/MarginContainer/Content" unique_id=1975955772]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Ship Repaired"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/Panel/MarginContainer/Content" unique_id=871002124]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/MarginContainer/Content" unique_id=1277536030]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Engine service cartridge installed
+
+You win!"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="CenterContainer/Panel/MarginContainer/Content" unique_id=310665473]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/Panel/MarginContainer/Content" unique_id=1945723237]
+custom_minimum_size = Vector2(300, 80)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 25
+text = "Continue Exploring"
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/Panel/MarginContainer/Content" unique_id=52763341]
+custom_minimum_size = Vector2(300, 80)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 25
+text = "Return to Main Menu"
