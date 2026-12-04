@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bmb675vwey5q"
-path="res://.godot/imported/Replicator.glb-9ef7f70fb8ac5e2e717cef55ce06e2a2.scn"
+uid="uid://h13dbob3an03"
+path="res://.godot/imported/03_PowerCell.glb-b527c67685db0f345a323ae0ed2a67f7.scn"
 
 [deps]
 
-source_file="res://assets/custom/Replicator.glb"
-dest_files=["res://.godot/imported/Replicator.glb-9ef7f70fb8ac5e2e717cef55ce06e2a2.scn"]
+source_file="res://blender/03_PowerCell.glb"
+dest_files=["res://.godot/imported/03_PowerCell.glb-b527c67685db0f345a323ae0ed2a67f7.scn"]
 
 [params]
 

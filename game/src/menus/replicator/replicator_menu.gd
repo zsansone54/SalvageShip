@@ -6,7 +6,7 @@ extends Control
 @onready var upgrade_purchase_list = $CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradePurchaseList
 @onready var close_button = $CenterContainer/Panel/MarginContainer/VBoxContainer/CloseButton
 
-
+var station_animation: AnimationPlayer
 func _ready() -> void:
 	hide()
 
@@ -15,7 +15,8 @@ func _ready() -> void:
 	GameManager.upgrade_purchased.connect(_on_upgrade_purchased)
 
 
-func open_menu() -> void:
+func open_menu(animation: AnimationPlayer = null) -> void:
+	station_animation = animation
 	refresh_menu()
 
 	show()
@@ -79,7 +80,11 @@ func refresh_menu() -> void:
 
 
 func _on_purchase_button_pressed(upgrade_id: int) -> void:
-	GameManager.try_purchase_upgrade(upgrade_id)
+	if GameManager.try_purchase_upgrade(upgrade_id):
+		if is_instance_valid(station_animation):
+			station_animation.stop()
+			station_animation.play("replicate")
+
 	refresh_menu()
 
 

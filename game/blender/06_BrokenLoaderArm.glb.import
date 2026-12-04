@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c6f2wk6mrp5k3"
-path="res://.godot/imported/Recycler.glb-f1cc3ebf35bb4ca83b50196927be58f9.scn"
+uid="uid://bsfj6p6tbqi8o"
+path="res://.godot/imported/06_BrokenLoaderArm.glb-0e68d79d4d57f26b93aab44e480c290f.scn"
 
 [deps]
 
-source_file="res://assets/custom/Recycler.glb"
-dest_files=["res://.godot/imported/Recycler.glb-f1cc3ebf35bb4ca83b50196927be58f9.scn"]
+source_file="res://blender/06_BrokenLoaderArm.glb"
+dest_files=["res://.godot/imported/06_BrokenLoaderArm.glb-0e68d79d4d57f26b93aab44e480c290f.scn"]
 
 [params]
 

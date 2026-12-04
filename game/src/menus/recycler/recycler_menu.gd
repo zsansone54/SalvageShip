@@ -6,7 +6,7 @@ extends Control
 @onready var recycle_all_button = $CenterContainer/Panel/MarginContainer/VBoxContainer/ButtonRow/RecycleAllButton
 @onready var close_button = $CenterContainer/Panel/MarginContainer/VBoxContainer/ButtonRow/CloseButton
 
-
+var station_animation: AnimationPlayer
 func _ready() -> void:
 	hide()
 
@@ -14,7 +14,8 @@ func _ready() -> void:
 	close_button.pressed.connect(close_menu)
 
 
-func open_menu() -> void:
+func open_menu(animation: AnimationPlayer = null) -> void:
+	station_animation = animation
 	populate_inventory_list()
 
 	show()
@@ -66,5 +67,12 @@ func populate_inventory_list() -> void:
 
 
 func _on_recycle_all_pressed() -> void:
+	if GameManager.inventory.is_empty():
+		return
+
 	GameManager.recycle_inventory()
+	if is_instance_valid(station_animation):
+		station_animation.stop()
+		station_animation.play("recycle_once")
+
 	populate_inventory_list()

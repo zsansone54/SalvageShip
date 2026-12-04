@@ -21,6 +21,11 @@ static func data() -> Dictionary:
 				"credit_value": 40,
 				"inventory_size": 2
 			},
+			{
+				"display_name": "Copper Wire",
+				"credit_value": 20,
+				"inventory_size": 1
+			},
 			
 		],
 		"upgrades": [

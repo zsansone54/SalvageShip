@@ -4,11 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://cobslkd1ctqfc" path="res://src/player/player.tscn" id="2_31l3o"]
 [ext_resource type="Script" uid="uid://k1kp26dhvqg1" path="res://src/game/salvageable.gd" id="3_gcj3a"]
 [ext_resource type="Script" uid="uid://6ls2nuv634o4" path="res://src/menus/recycler/recycler.gd" id="4_vhj4k"]
+[ext_resource type="PackedScene" uid="uid://lvrj7o6c2vkq" path="res://assets/custom/Recycler_Animated.glb" id="5_6kr85"]
 [ext_resource type="Script" uid="uid://ctisqj4bctd0y" path="res://src/menus/replicator/replicator.gd" id="5_okkyg"]
+[ext_resource type="PackedScene" uid="uid://ct0q2f5nipcab" path="res://assets/custom/Replicator_Animated.glb" id="7_clwl7"]
 [ext_resource type="PackedScene" uid="uid://ffyl2ve0yqnq" path="res://blender/cargo_ship_shell_v12.glb" id="7_jhw8o"]
-[ext_resource type="PackedScene" uid="uid://c288ebop6wyu5" path="res://blender/player_ship_enhanced.glb" id="7_n7s5x"]
-[ext_resource type="PackedScene" uid="uid://bmb675vwey5q" path="res://assets/custom/Replicator.glb" id="8_6kr85"]
-[ext_resource type="PackedScene" uid="uid://c6f2wk6mrp5k3" path="res://assets/custom/Recycler.glb" id="9_clwl7"]
+[ext_resource type="PackedScene" uid="uid://c7fxfjowno02h" path="res://blender/PlayerShip_Detailed.glb" id="9_6kr85"]
+[ext_resource type="PackedScene" uid="uid://2iu5ukkejo43" path="res://blender/CopperWire.glb" id="10_clwl7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yqjtg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -47,6 +48,9 @@ size = Vector3(1.0289001, 1.6768646, 0.46777344)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gcfin"]
 size = Vector3(1.0095215, 1.64431, 0.44873047)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s7ls6"]
+size = Vector3(1, 0.4154663, 1)
 
 [node name="Game" type="Node3D" unique_id=1910215320]
 
@@ -103,7 +107,7 @@ mesh = SubResource("SphereMesh_lnu2h")
 shape = SubResource("SphereShape3D_lnu2h")
 
 [node name="Recycler" type="StaticBody3D" parent="." unique_id=721818163 groups=["recycler"]]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.17437, 1.6397233, 9.342421)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.17437, -0.019979954, 9.342421)
 script = ExtResource("4_vhj4k")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Recycler" unique_id=300611831]
@@ -121,10 +125,10 @@ font_size = 30
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22888184, 0.20362473, -0.007080078)
 shape = SubResource("BoxShape3D_gcfin")
 
-[node name="Recycler2" parent="Recycler" unique_id=25036112 instance=ExtResource("9_clwl7")]
+[node name="Recycler_Animated" parent="Recycler" unique_id=743380580 instance=ExtResource("5_6kr85")]
 
 [node name="Replicator" type="StaticBody3D" parent="." unique_id=795739755 groups=["replicator"]]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.25794, 1.2253053, 8.9468)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.25794, -0.39936996, 8.9468)
 script = ExtResource("5_okkyg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Replicator" unique_id=682657196]
@@ -142,10 +146,21 @@ font_size = 30
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22888184, 0.625267, -0.007080078)
 shape = SubResource("BoxShape3D_gcfin")
 
-[node name="Replicator2" parent="Replicator" unique_id=1376404593 instance=ExtResource("8_6kr85")]
+[node name="Replicator_Animated" parent="Replicator" unique_id=1637901641 instance=ExtResource("7_clwl7")]
 
-[node name="cargo_ship_shell_v12" parent="." unique_id=1482845142 instance=ExtResource("7_jhw8o")]
+[node name="CargoShip" parent="." unique_id=1482845142 instance=ExtResource("7_jhw8o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30.609776)
 
-[node name="player_ship_enhanced" parent="." unique_id=37080356 instance=ExtResource("7_n7s5x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.470123)
+[node name="PlayerShip" parent="." unique_id=1671822920 instance=ExtResource("9_6kr85")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.190033)
+
+[node name="CopperWire" type="StaticBody3D" parent="." unique_id=443834007 groups=["salvageable"]]
+script = ExtResource("3_gcj3a")
+dismantle_time = 0.35
+
+[node name="CopperWire" parent="CopperWire" unique_id=45629540 instance=ExtResource("10_clwl7")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CopperWire" unique_id=1418313995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22738647, 0)
+shape = SubResource("BoxShape3D_s7ls6")

@@ -41,14 +41,14 @@ func update_credits(current_credits: int) -> void:
 	credits_label.text = "C: %d" % current_credits
 
 
-func open_recycler_menu() -> void:
+func open_recycler_menu(animation: AnimationPlayer = null) -> void:
 	hideui()
-	recycler_menu.open_menu()
+	recycler_menu.open_menu(animation)
 
 
-func open_replicator_menu() -> void:
+func open_replicator_menu(animation: AnimationPlayer = null) -> void:
 	hideui()
-	replicator_menu.open_menu()
+	replicator_menu.open_menu(animation)
 
 
 func toggle_pause_menu() -> void:
