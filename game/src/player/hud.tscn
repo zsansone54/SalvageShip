@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://b0bdureycsfpm" path="res://src/menus/recycler/recycler_menu.tscn" id="3_fjovf"]
 [ext_resource type="PackedScene" uid="uid://bqieoemkyxiww" path="res://src/menus/replicator/replicator_menu.tscn" id="4_07ufa"]
 [ext_resource type="PackedScene" uid="uid://h8dujebldxpe" path="res://src/menus/pause/pause_menu.tscn" id="5_07ufa"]
+[ext_resource type="PackedScene" uid="uid://c045plq6ienwu" path="res://src/menus/tutorial/tutorial_popup.tscn" id="6_2e5d7"]
+[ext_resource type="Script" uid="uid://p35526a3oaui" path="res://src/menus/tutorial/tutorial_popup.gd" id="7_gqcuq"]
 
 [node name="HUD" type="CanvasLayer" unique_id=833562857]
 script = ExtResource("1_18dsp")
@@ -68,3 +70,6 @@ show_percentage = false
 [node name="ReplicatorMenu" parent="." unique_id=1019231196 instance=ExtResource("4_07ufa")]
 
 [node name="PauseMenu" parent="." unique_id=766794792 instance=ExtResource("5_07ufa")]
+
+[node name="TutorialPopup" parent="." unique_id=1556983733 instance=ExtResource("6_2e5d7")]
+script = ExtResource("7_gqcuq")

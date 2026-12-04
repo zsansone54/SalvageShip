@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://c045plq6ienwu"]
+
+[ext_resource type="Script" uid="uid://p35526a3oaui" path="res://src/menus/tutorial/tutorial_popup.gd" id="1_mreh6"]
+
+[node name="TutorialPopup" type="Control" unique_id=1556983733]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mreh6")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1758406606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.53333336)
+
+[node name="CenterContainer" type="CenterContainer" parent="Dimmer" unique_id=1996272492]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -44.5
+offset_right = 250.0
+offset_bottom = 44.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Dimmer/CenterContainer" unique_id=741040698]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Dimmer/CenterContainer/PanelContainer" unique_id=534945382]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer" unique_id=1151268949]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1872363759]
+layout_mode = 2
+text = "Tutorial"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2098421325]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 2
+text = "adasdu9iohuiasiuhdaishudasdasdasdasdada"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PageNumber" type="Label" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1170166958]
+layout_mode = 2
+text = "1 of 1"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=923493498]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=102719337]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1339497302]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+text = "Back"
+
+[node name="SkipButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1724223128]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+text = "Skip"
+
+[node name="NextButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=14279970]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+text = "Next"

@@ -10,9 +10,13 @@ extends CanvasLayer
 @onready var recycler_menu = $RecyclerMenu
 @onready var replicator_menu = $ReplicatorMenu
 @onready var pause_menu = $PauseMenu
-
+@onready var tutorial_popup = $TutorialPopup
 
 func _ready() -> void:
+	pause_menu.tutorial_requested.connect(_open_tutorial_from_pause)
+	tutorial_popup.closed.connect(_on_tutorial_closed)
+
+	call_deferred("_open_initial_tutorial")
 	hideui()
 
 	update_inventory(GameManager.inventory_used, GameManager.inventory_capacity)
@@ -64,3 +68,17 @@ func toggle_pause_menu() -> void:
 
 func is_menu_open() -> bool:
 	return recycler_menu.visible or replicator_menu.visible or pause_menu.visible
+
+func _open_initial_tutorial() -> void:
+	if tutorial_popup.should_open_automatically():
+		tutorial_popup.open(false)
+
+
+func _open_tutorial_from_pause() -> void:
+	pause_menu.hide_for_tutorial()
+	tutorial_popup.open(true)
+
+
+func _on_tutorial_closed(return_to_pause_menu: bool) -> void:
+	if return_to_pause_menu:
+		pause_menu.reopen_after_tutorial()
