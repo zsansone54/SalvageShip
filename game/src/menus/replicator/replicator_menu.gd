@@ -49,6 +49,11 @@ func refresh_menu() -> void:
 		upgrade_purchase_list.add_child(upgrade_row)
 
 		var name_label := Label.new()
+		var description_label := Label.new()
+		description_label.text = upgrade_data.get("description", "")
+		description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		description_label.modulate = Color(0.8, 0.8, 0.8)
+		upgrade_row.add_child(description_label)
 		name_label.text = upgrade_data["display_name"]
 		name_label.add_theme_font_size_override("font_size", 26)
 		upgrade_row.add_child(name_label)
@@ -58,11 +63,16 @@ func refresh_menu() -> void:
 
 		var level_label := Label.new()
 		level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		level_label.text = "Level %d / %d   (+%d Capacity per level)" % [
+		var level_text := "Level %d / %d" % [
 			current_level,
-			max_level,
-			upgrade_data["capacity_per_level"]
+			max_level
 		]
+
+		if upgrade_data.get("effect", "") == "inventory_capacity":
+			level_text += "   (+%d Capacity per level)" % \
+				upgrade_data.get("amount_per_level", 0)
+
+		level_label.text = level_text
 		details_row.add_child(level_label)
 
 		var purchase_button := Button.new()

@@ -85,7 +85,11 @@ func try_purchase_upgrade(upgrade_id: int) -> bool:
 
 	credits -= cost
 	upgrade_levels[upgrade_id] += 1
-	inventory_capacity += upgrade_data["capacity_per_level"]
+	var upgrade_effect: String = upgrade_data.get("effect", "")
+
+	if upgrade_effect == "inventory_capacity":
+		var amount: int = upgrade_data.get("amount_per_level", 0)
+		inventory_capacity += amount
 
 	credits_changed.emit(credits)
 	inventory_changed.emit(inventory_used, inventory_capacity)
@@ -97,3 +101,14 @@ func try_purchase_upgrade(upgrade_id: int) -> bool:
 func set_mouse_sensitivity(new_sensitivity: float) -> void:
 	mouse_sensitivity = clampf(new_sensitivity, 0.001, 0.020)
 	mouse_sensitivity_changed.emit(mouse_sensitivity)
+
+func has_upgrade(upgrade_name: String) -> bool:
+	var upgrades = game_data["upgrades"]
+
+	for upgrade_id in upgrades.size():
+		var upgrade_data = upgrades[upgrade_id]
+
+		if upgrade_data.get("id", "") == upgrade_name:
+			return upgrade_levels[upgrade_id] > 0
+
+	return false

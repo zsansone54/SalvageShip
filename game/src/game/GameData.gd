@@ -63,12 +63,22 @@ static func data() -> Dictionary:
 			},
 			
 		],
-		"upgrades": [
-			{
-				"display_name": "Cargo Expansion",
-				"costs": [100, 250, 500],
-				"capacity_per_level": 5
-			}
-		]
+			"upgrades": [
+				{
+					"id": "cargo_expansion",
+					"display_name": "Cargo Expansion",
+					"description": "Increases your salvage capacity by 5 per level.",
+					"costs": [100, 250, 500],
+					"effect": "inventory_capacity",
+					"amount_per_level": 5
+				},
+				{
+					"id": "flashlight",
+					"display_name": "Helmet Flashlight",
+					"description": "You can turn on the flashlight with F.",
+					"costs": [75],
+					"effect": "flashlight"
+				}
+			]
 	}
 	

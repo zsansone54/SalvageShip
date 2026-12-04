@@ -14,12 +14,13 @@ var hold_progress: float = 0.0
 @onready var camera = $Head/Camera3D
 @onready var interaction_raycast = $Head/Camera3D/InteractionRaycast
 @onready var hud = $Hud
-
+@onready var flashlight: SpotLight3D = $Head/Camera3D/Flashlight
 
 func _ready() -> void:
 	mouse_sensitivity = GameManager.mouse_sensitivity
 	GameManager.mouse_sensitivity_changed.connect(_on_mouse_sensitivity_changed)
 
+	flashlight.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hud.hideui()
 
@@ -32,7 +33,13 @@ func _input(event: InputEvent) -> void:
 
 	if hud.is_menu_open():
 		return
+	
+	if event.is_action_pressed("flashlight"):
+		if GameManager.has_upgrade("flashlight"):
+			flashlight.visible = not flashlight.visible
 
+		return
+	
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		head.rotate_y(-event.relative.x * mouse_sensitivity)
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
