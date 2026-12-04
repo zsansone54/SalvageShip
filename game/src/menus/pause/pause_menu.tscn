@@ -23,7 +23,6 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.53333336)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1948863723]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,5 +89,4 @@ theme_override_font_sizes/font_size = 30
 text = "Return to Menu"
 
 [node name="SettingsMenu" parent="." unique_id=424313563 instance=ExtResource("3_r5mlc")]
-visible = false
 layout_mode = 1
