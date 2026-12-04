@@ -27,12 +27,26 @@ const PAGES: Array[Dictionary] = [
 	}
 ]
 
-@onready var title_label: Label = %Title
-@onready var message_label: Label = %Message
-@onready var page_number: Label = %PageNumber
-@onready var back_button: Button = %BackButton
-@onready var skip_button: Button = %SkipButton
-@onready var next_button: Button = %NextButton
+@onready var content_container := \
+	$Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer
+
+@onready var title_label: Label = \
+	content_container.get_node("Title")
+
+@onready var message_label: Label = \
+	content_container.get_node("Message")
+
+@onready var page_number: Label = \
+	content_container.get_node("PageNumber")
+
+@onready var back_button: Button = \
+	content_container.get_node("Buttons/BackButton")
+
+@onready var skip_button: Button = \
+	content_container.get_node("Buttons/SkipButton")
+
+@onready var next_button: Button = \
+	content_container.get_node("Buttons/NextButton")
 
 var current_page := 0
 var return_to_pause_menu := false
