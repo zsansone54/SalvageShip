@@ -162,7 +162,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30.609776)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.115662)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Ramp" unique_id=254319654]
-transform = Transform3D(1, 0, 0, 0, 0.8894164, -0.45709795, 0, 0.45709795, 0.8894164, 0.0987854, -0.38387057, 13.154892)
+transform = Transform3D(1, 0, 0, 0, 0.8894164, -0.45709795, 0, 0.45709795, 0.8894164, 0.0987854, -0.38387057, 13.62561)
 shape = SubResource("BoxShape3D_n8dwb")
 
 [node name="Engine" type="StaticBody3D" parent="CargoShip" unique_id=1877151400]
