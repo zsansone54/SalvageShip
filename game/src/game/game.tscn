@@ -52,6 +52,9 @@ size = Vector3(1.0289001, 1.6768646, 0.46777344)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gcfin"]
 size = Vector3(1.040863, 2.4433708, 0.87335205)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_n8dwb"]
+size = Vector3(14.149841, 0.27734375, 1.7993164)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_nqe2j"]
 size = Vector3(5.4553223, 14.382935, 3.5038452)
 
@@ -152,6 +155,15 @@ shape = SubResource("BoxShape3D_gcfin")
 
 [node name="CargoShip" parent="." unique_id=1482845142 instance=ExtResource("7_jhw8o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30.609776)
+
+[node name="Ramp" type="StaticBody3D" parent="CargoShip" unique_id=219438582]
+
+[node name="Node3D" type="Node3D" parent="CargoShip/Ramp" unique_id=61191910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.115662)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Ramp" unique_id=254319654]
+transform = Transform3D(1, 0, 0, 0, 0.8894164, -0.45709795, 0, 0.45709795, 0.8894164, 0.0987854, -0.38387057, 13.154892)
+shape = SubResource("BoxShape3D_n8dwb")
 
 [node name="Engine" type="StaticBody3D" parent="CargoShip" unique_id=1877151400]
 
@@ -287,6 +299,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1
 [node name="CopperWirePickups" type="Node3D" parent="SalvagePickups" unique_id=55903050]
 
 [node name="CopperWire" type="StaticBody3D" parent="SalvagePickups/CopperWirePickups" unique_id=443834007 groups=["pickupable", "salvageable"]]
+visible = false
 script = ExtResource("3_gcj3a")
 dismantle_time = 0.35
 salvage_id = 2
@@ -297,6 +310,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CopperWirePickups/CopperWire" unique_id=1418313995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007232666, 0.22209167, 0.007171631)
 shape = SubResource("BoxShape3D_s7ls6")
+disabled = true
 
 [node name="CopperWire2" type="StaticBody3D" parent="SalvagePickups/CopperWirePickups" unique_id=1573711676 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9821005, 0.94557357, 15.481289)
@@ -367,6 +381,7 @@ shape = SubResource("BoxShape3D_s7ls6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.694872, 0, 0)
 
 [node name="Crate" type="StaticBody3D" parent="SalvagePickups/CratePickups" unique_id=74259027 groups=["pickupable", "salvageable"]]
+visible = false
 script = ExtResource("3_gcj3a")
 dismantle_time = 0.8
 salvage_id = 3
@@ -379,6 +394,7 @@ visible = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate" unique_id=928218785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026919365, 0.5196228, 0)
 shape = SubResource("BoxShape3D_2e1rq")
+disabled = true
 
 [node name="Crate2" type="StaticBody3D" parent="SalvagePickups/CratePickups" unique_id=351151311 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.623873, 0, 15.106395)
@@ -414,6 +430,7 @@ shape = SubResource("BoxShape3D_2e1rq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.792441, 0, 0)
 
 [node name="PressureCanister" type="StaticBody3D" parent="SalvagePickups/PressureCanisterPickups" unique_id=459086790 groups=["pickupable", "salvageable"]]
+visible = false
 script = ExtResource("3_gcj3a")
 dismantle_time = 1.0
 salvage_id = 4
@@ -423,6 +440,7 @@ salvage_id = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PressureCanisterPickups/PressureCanister" unique_id=1408127060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8942871, 0)
 shape = SubResource("CylinderShape3D_gcfin")
+disabled = true
 
 [node name="PressureCanister2" type="StaticBody3D" parent="SalvagePickups/PressureCanisterPickups" unique_id=1119157157 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.852322, -0.008229256, 13.428928)
@@ -440,6 +458,7 @@ shape = SubResource("CylinderShape3D_gcfin")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2248535, 0, 0)
 
 [node name="CoolantFilter" type="StaticBody3D" parent="SalvagePickups/CoolantFilterPickups" unique_id=402236776 groups=["pickupable", "salvageable"]]
+visible = false
 script = ExtResource("3_gcj3a")
 dismantle_time = 1.0
 salvage_id = 5
@@ -450,6 +469,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CoolantFilterPickups/CoolantFilter" unique_id=1584302876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025299072, 0.3088913, 0)
 shape = SubResource("BoxShape3D_5sc5p")
+disabled = true
 
 [node name="CoolantFilter2" type="StaticBody3D" parent="SalvagePickups/CoolantFilterPickups" unique_id=1855958818 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.48458, 0, 12.041638)
@@ -468,6 +488,7 @@ shape = SubResource("BoxShape3D_5sc5p")
 
 [node name="PowerCartridge" type="StaticBody3D" parent="SalvagePickups/PowerCartridgePickups" unique_id=213833670 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.21302, 0, 0)
+visible = false
 script = ExtResource("3_gcj3a")
 dismantle_time = 0.8
 salvage_id = 6
@@ -481,6 +502,7 @@ visible = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge" unique_id=114901935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1539154, 0.018432617)
 shape = SubResource("BoxShape3D_tepq5")
+disabled = true
 
 [node name="PowerCartridge2" type="StaticBody3D" parent="SalvagePickups/PowerCartridgePickups" unique_id=1047997523 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-0.025945822, -0.03506377, -0.99904823, -0.80385673, 0.5948227, 0, 0.5942566, 0.8030917, -0.043619424, 3.363368, 0.5197262, 13.390163)
@@ -502,6 +524,7 @@ shape = SubResource("BoxShape3D_tepq5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.0637, 0, 0)
 
 [node name="RelayModule" type="StaticBody3D" parent="SalvagePickups/RelayModulePickups" unique_id=1333987884 groups=["pickupable", "salvageable"]]
+visible = false
 script = ExtResource("3_gcj3a")
 dismantle_time = 0.5
 salvage_id = 7
@@ -515,6 +538,7 @@ visible = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule" unique_id=2009356180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008972168, 0.109375, 0.016967773)
 shape = SubResource("BoxShape3D_q2d2u")
+disabled = true
 
 [node name="RelayModule2" type="StaticBody3D" parent="SalvagePickups/RelayModulePickups" unique_id=2056326338 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.613719, 0.94251096, 12.005242)
@@ -536,6 +560,7 @@ shape = SubResource("BoxShape3D_q2d2u")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.57864, 0, 0)
 
 [node name="HydraulicPump" type="StaticBody3D" parent="SalvagePickups/HydraulicPumpPickups" unique_id=321792205 groups=["salvageable"]]
+visible = false
 script = ExtResource("3_gcj3a")
 salvage_id = 8
 
@@ -544,11 +569,13 @@ salvage_id = 8
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/HydraulicPumpPickups/HydraulicPump" unique_id=761566500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013671875, 0.48477173, 0.029296875)
 shape = SubResource("BoxShape3D_cj8jw")
+disabled = true
 
 [node name="PipeBundlePickups" type="Node3D" parent="SalvagePickups" unique_id=535868867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.650227, 0, 0)
 
 [node name="PipeBundle" type="StaticBody3D" parent="SalvagePickups/PipeBundlePickups" unique_id=283304514 groups=["salvageable"]]
+visible = false
 script = ExtResource("3_gcj3a")
 salvage_id = 9
 
@@ -557,6 +584,7 @@ salvage_id = 9
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PipeBundlePickups/PipeBundle" unique_id=2006324598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06021118, 0.47454834, 0)
 shape = SubResource("BoxShape3D_kgoga")
+disabled = true
 
 [editable path="PlayerShip"]
 [editable path="SalvagePickups/CratePickups/Crate/Crate"]

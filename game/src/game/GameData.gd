@@ -4,9 +4,9 @@ extends RefCounted
 
 static func data() -> Dictionary:
 	return {
-		"game_version": "0.1",
+		"game_version": "0.4",
 		"initial_values": {
-			"starting_credits": 50,
+			"starting_credits": 0,
 			"starting_capacity": 10
 		},
 		"salvage_items": [
@@ -71,22 +71,22 @@ static func data() -> Dictionary:
 				"id": "cargo_expansion",
 				"display_name": "Cargo Expansion",
 				"description": "Increases your salvage capacity by 5 per level.",
-				"costs": [100, 250, 500],
+				"costs": [75, 550, 900],
 				"effect": "inventory_capacity",
 				"amount_per_level": 5
 			},
 			{
 				"id": "flashlight",
 				"display_name": "Helmet Flashlight",
-				"description": "You can turn on the flashlight with F.",
-				"costs": [75],
+				"description": "Press F to toggle your flashlight.",
+				"costs": [45],
 				"effect": "flashlight"
 			},
 			{
 				"id": "plasma_cutter",
 				"display_name": "Plasma Cutter",
 				"description": "Hold E on the engine service cartridge to cut it free.",
-				"costs": [10],
+				"costs": [85],
 				"effect": "plasma_cutter"
 			}
 		]

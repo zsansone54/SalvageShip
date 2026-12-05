@@ -6,24 +6,28 @@ const SETTINGS_PATH := "user://settings.cfg"
 
 const PAGES: Array[Dictionary] = [
 	{
-		"title": "Welcome",
-		"message": "You are aboard your salvage ship. Look around with the mouse and move using WASD."
+		"title": "Your Ship Needs a Part",
+		"message": "Your ship is stranded. Recover the Engine Service Cartridge from the cargo ship’s engine room, then bring it back to your cockpit to repair your ship."
 	},
 	{
-		"title": "Collect Salvage",
-		"message": "Approach loose salvage and interact with it to pick it up."
+		"title": "Pick Up Loose Salvage",
+		"message": "Use WASD to move and the mouse to look around. Aim your crosshair at loose salvage and hold E until the progress bar fills. Start with the items aboard your ship. The Salvage counter shows how much backpack space you’ve used."
 	},
 	{
-		"title": "Recycle Materials",
-		"message": "Bring salvage to the recycler to convert it into useful resources and credits."
+		"title": "Earn Credits",
+		"message": "Aim at the Recycler and hold E to open it. Choose Recycle All to turn ordinary salvage into credits and free up backpack space. If your backpack fills up, recycle what you’re carrying and go back for more."
 	},
 	{
-		"title": "Replicate Equipment",
-		"message": "Use the replicator to spend resources on tools, equipment, and upgrades."
+		"title": "Buy the Plasma Cutter",
+		"message": "Hold E at the Replicator to open the upgrade menu. The Plasma Cutter costs 85 credits and is required for the repair. Cargo Expansion gives you more backpack space, and the Helmet Flashlight lights up dark areas. Both are optional. Once you buy the flashlight, press F to toggle it."
 	},
 	{
-		"title": "Explore",
-		"message": "When you are ready, leave your ship and explore the abandoned cargo ship."
+		"title": "Recover the Cartridge",
+		"message": "Board the cargo ship and find the large engine in the engine room. Look for the amber cartridge near its base. With the Plasma Cutter purchased and two units of backpack space free, aim at the cartridge and hold E to cut it free. The Recycler won’t sell this part."
+	},
+	{
+		"title": "Repair Your Ship",
+		"message": "Return to your own ship, go to the cockpit, and hold E at the control console to install the cartridge. Once your ship is repaired, you can keep exploring or return to the main menu. You can reopen this guide from the pause menu."
 	}
 ]
 
