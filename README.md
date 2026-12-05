@@ -1,6 +1,8 @@
 
 There is an executable located in the releases tab on the right side of the project home page if the blackboard submission has issues.
 
+There also seems to have been an update to the windows 11 Smart App Control which doesn't allow me to launch the exe without disabling this security feature. I don't know if this is an issue for everyone, but I tested the exes for the previous games as well and they didn't launch without disabling the feature either, which wasn't the case previously. 
+
 All assets used for the game are located in game/assets.
 
 The crosshair assets and placeholder assets were made by Kenney (links below), which are free for use
