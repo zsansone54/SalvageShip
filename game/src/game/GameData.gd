@@ -6,7 +6,7 @@ static func data() -> Dictionary:
 	return {
 		"game_version": "0.4",
 		"initial_values": {
-			"starting_credits": 0,
+			"starting_credits": 400,
 			"starting_capacity": 10
 		},
 		"salvage_items": [
@@ -53,18 +53,28 @@ static func data() -> Dictionary:
 			{
 				"display_name": "Hydraulic Pump",
 				"credit_value": 60,
-				"inventory_size": 4
+				"inventory_size": 4,
+				"required_tool": "plasma_cutter"
 			},
 			{
-				"display_name": "Pipe Bundle",
-				"credit_value": 80,
-				"inventory_size": 4
+				"display_name": "Pipe Run",
+				"credit_value": 45,
+				"inventory_size": 3,
+				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Engine Service Cartridge",
 				"credit_value": 0,
-				"inventory_size": 2
-			}
+				"inventory_size": 2,
+				"required_tool": "plasma_cutter"
+			},
+			{
+				"display_name": "Bolted Locker",
+				"credit_value": 35,
+				"inventory_size": 3,
+				"required_tool": "power_drill"
+			},
+
 		],
 		"upgrades": [
 			{
@@ -81,6 +91,20 @@ static func data() -> Dictionary:
 				"description": "Press F to toggle your flashlight.",
 				"costs": [45],
 				"effect": "flashlight"
+			},
+			{
+				"id": "power_drill",
+				"display_name": "Power Drill",
+				"description": "Hold E to unbolt lockers and other bolted equipment.",
+				"costs": [55],
+				"effect": "power_drill"
+			},
+			{
+				"id": "angle_grinder",
+				"display_name": "Angle Grinder",
+				"description": "Hold E to cut pipe runs and pipe bundles free.",
+				"costs": [70],
+				"effect": "angle_grinder"
 			},
 			{
 				"id": "plasma_cutter",

@@ -112,15 +112,19 @@ func _physics_process(delta: float) -> void:
 
 func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
 	var interaction_message := "Hold E to dismantle"
+	var tool_id: String = aimed_target.call("get_required_tool")
 
-	if aimed_target.get("salvage_id") == GameManager.ENGINE_CARTRIDGE_ID:
-		if not GameManager.has_upgrade("plasma_cutter"):
+	if not tool_id.is_empty():
+		if not GameManager.has_upgrade(tool_id):
 			hold_target = null
 			hold_progress = 0.0
-			hud.showui("Requires Plasma Cutter", 0.0)
+			hud.showui("Requires %s" % tool_id.capitalize(), 0.0)
 			return
 
-		interaction_message = "Hold E to cut free"
+		if tool_id == "power_drill":
+			interaction_message = "Hold E to unbolt"
+		else:
+			interaction_message = "Hold E to cut free"
 	elif aimed_target.is_in_group("pickupable"):
 		interaction_message = "Hold E to pick up"
 
