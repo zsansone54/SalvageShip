@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ffyl2ve0yqnq"
-path="res://.godot/imported/cargo_ship_shell_v12.glb-1cf971746f4d644d1399a9e1ace41d35.scn"
+path="res://.godot/imported/CargoShip.glb-d772bdda98fee3933c4fe189d6b636aa.scn"
 
 [deps]
 
-source_file="res://assets/custom/cargo_ship_shell_v12.glb"
-dest_files=["res://.godot/imported/cargo_ship_shell_v12.glb-1cf971746f4d644d1399a9e1ace41d35.scn"]
+source_file="res://assets/custom/CargoShip.glb"
+dest_files=["res://.godot/imported/CargoShip.glb-d772bdda98fee3933c4fe189d6b636aa.scn"]
 
 [params]
 
