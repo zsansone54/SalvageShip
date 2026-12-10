@@ -30,6 +30,14 @@
 [ext_resource type="PackedScene" uid="uid://cqhlrc5wgm0cf" path="res://assets/custom/Chair.glb" id="28_c4ouk"]
 [ext_resource type="PackedScene" uid="uid://y2jvcvogmuw6" path="res://assets/custom/Couch.glb" id="29_e3dug"]
 [ext_resource type="PackedScene" uid="uid://cuqg70lg2b14v" path="res://assets/custom/AvionicsTray.glb" id="30_rl3to"]
+[ext_resource type="PackedScene" uid="uid://dpuc5bkorod8v" path="res://assets/custom/BreakerPanel.glb" id="31_7liwe"]
+[ext_resource type="PackedScene" uid="uid://b8a05ok7vns1n" path="res://assets/custom/BridgeTransciever.glb" id="32_2e6sl"]
+[ext_resource type="PackedScene" uid="uid://btwrmob41m327" path="res://assets/custom/CargoTensioner.glb" id="33_d6xkk"]
+[ext_resource type="PackedScene" uid="uid://c6tmxro3b07rx" path="res://assets/custom/DuctElbow.glb" id="34_m4sxc"]
+[ext_resource type="PackedScene" uid="uid://beynyspqwo5u3" path="res://assets/custom/StraightDuct.glb" id="35_2v0ue"]
+[ext_resource type="PackedScene" uid="uid://ccr6besijwthq" path="res://assets/custom/Generator.glb" id="36_yised"]
+[ext_resource type="PackedScene" uid="uid://chsp50b8y5b0n" path="res://assets/custom/HeatExchanger.glb" id="37_34re1"]
+[ext_resource type="PackedScene" uid="uid://0kga074mw0c4" path="res://assets/custom/NavigationTerminal.glb" id="38_75iyl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yqjtg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -105,6 +113,33 @@ size = Vector3(0.545166, 0.91412354, 0.553833)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ll8dd"]
 size = Vector3(2.4315796, 1.1022949, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7d38b"]
+size = Vector3(0.7269287, 0.32611084, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kgoga"]
+size = Vector3(1.0567627, 0.90763855, 0.31982422)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ishq"]
+size = Vector3(0.677124, 0.37890625, 0.53533936)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dwh6a"]
+size = Vector3(0.73413086, 0.42712402, 0.33544922)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lngwd"]
+size = Vector3(1.3703003, 1.1088257, 0.51312256)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q63ev"]
+size = Vector3(1.8698425, 0.53738785, 0.60565186)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oytmd"]
+size = Vector3(2.161377, 1.4028625, 0.8654785)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_psy52"]
+size = Vector3(1.7733154, 1.2141113, 0.83618164)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qhn2n"]
+size = Vector3(1.1529541, 1.5148926, 0.8178711)
 
 [node name="Game" type="Node3D" unique_id=1910215320]
 
@@ -201,70 +236,70 @@ shape = SubResource("BoxShape3D_nras4")
 [node name="PlayerShip" parent="." unique_id=1671822920 instance=ExtResource("9_6kr85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006720662, -0.5808008, 16.18129)
 
-[node name="PilotControlDeskBase" parent="PlayerShip" index="7" unique_id=383338635]
+[node name="PilotControlDeskBase" parent="PlayerShip" index="7" unique_id=1198703747]
 visible = false
 
-[node name="PilotControlSurface" parent="PlayerShip" index="8" unique_id=196801938]
+[node name="PilotControlSurface" parent="PlayerShip" index="8" unique_id=392861871]
 visible = false
 
-[node name="PilotDisplayPort" parent="PlayerShip" index="9" unique_id=2134891593]
+[node name="PilotDisplayPort" parent="PlayerShip" index="9" unique_id=759366858]
 visible = false
 
-[node name="PilotDisplayCenter" parent="PlayerShip" index="10" unique_id=1854402945]
+[node name="PilotDisplayCenter" parent="PlayerShip" index="10" unique_id=301054612]
 visible = false
 
-[node name="PilotDisplayStarboard" parent="PlayerShip" index="11" unique_id=1843715888]
+[node name="PilotDisplayStarboard" parent="PlayerShip" index="11" unique_id=827074426]
 visible = false
 
-[node name="PilotControl_0_0" parent="PlayerShip" index="12" unique_id=270443966]
+[node name="PilotControl_0_0" parent="PlayerShip" index="12" unique_id=594429822]
 visible = false
 
-[node name="PilotControl_0_1" parent="PlayerShip" index="13" unique_id=1882185189]
+[node name="PilotControl_0_1" parent="PlayerShip" index="13" unique_id=629656798]
 visible = false
 
-[node name="PilotControl_0_2" parent="PlayerShip" index="14" unique_id=1033911380]
+[node name="PilotControl_0_2" parent="PlayerShip" index="14" unique_id=869775527]
 visible = false
 
-[node name="PilotControl_0_3" parent="PlayerShip" index="15" unique_id=1082815422]
+[node name="PilotControl_0_3" parent="PlayerShip" index="15" unique_id=466777890]
 visible = false
 
-[node name="PilotControl_0_4" parent="PlayerShip" index="16" unique_id=1523012281]
+[node name="PilotControl_0_4" parent="PlayerShip" index="16" unique_id=319747388]
 visible = false
 
-[node name="PilotControl_0_5" parent="PlayerShip" index="17" unique_id=2065323588]
+[node name="PilotControl_0_5" parent="PlayerShip" index="17" unique_id=318939793]
 visible = false
 
-[node name="PilotControl_0_6" parent="PlayerShip" index="18" unique_id=167565857]
+[node name="PilotControl_0_6" parent="PlayerShip" index="18" unique_id=1916478682]
 visible = false
 
-[node name="PilotControl_0_7" parent="PlayerShip" index="19" unique_id=1110169187]
+[node name="PilotControl_0_7" parent="PlayerShip" index="19" unique_id=1916688377]
 visible = false
 
-[node name="PilotControl_1_0" parent="PlayerShip" index="20" unique_id=1568914353]
+[node name="PilotControl_1_0" parent="PlayerShip" index="20" unique_id=1673525149]
 visible = false
 
-[node name="PilotControl_1_1" parent="PlayerShip" index="21" unique_id=1269046414]
+[node name="PilotControl_1_1" parent="PlayerShip" index="21" unique_id=1381766906]
 visible = false
 
-[node name="PilotControl_1_2" parent="PlayerShip" index="22" unique_id=2073351707]
+[node name="PilotControl_1_2" parent="PlayerShip" index="22" unique_id=667961592]
 visible = false
 
-[node name="PilotControl_1_3" parent="PlayerShip" index="23" unique_id=383680076]
+[node name="PilotControl_1_3" parent="PlayerShip" index="23" unique_id=1126543517]
 visible = false
 
-[node name="PilotControl_1_4" parent="PlayerShip" index="24" unique_id=608620453]
+[node name="PilotControl_1_4" parent="PlayerShip" index="24" unique_id=916955565]
 visible = false
 
-[node name="PilotControl_1_5" parent="PlayerShip" index="25" unique_id=233132346]
+[node name="PilotControl_1_5" parent="PlayerShip" index="25" unique_id=1147202459]
 visible = false
 
-[node name="PilotControl_1_6" parent="PlayerShip" index="26" unique_id=494952541]
+[node name="PilotControl_1_6" parent="PlayerShip" index="26" unique_id=1928337731]
 visible = false
 
-[node name="PilotControl_1_7" parent="PlayerShip" index="27" unique_id=1489254964]
+[node name="PilotControl_1_7" parent="PlayerShip" index="27" unique_id=472745509]
 visible = false
 
-[node name="PilotControlStick" parent="PlayerShip" index="28" unique_id=268418327]
+[node name="PilotControlStick" parent="PlayerShip" index="28" unique_id=1719889250]
 visible = false
 
 [node name="ShipWallLight" parent="PlayerShip" unique_id=942365958 instance=ExtResource("9_l5jlt")]
@@ -391,7 +426,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate" unique_id=137550336 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate/Crate/SalvageCrate" parent_id_path=PackedInt32Array(137550336, 411684520) index="6" unique_id=791211518]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate/Crate/SalvageCrate" parent_id_path=PackedInt32Array(137550336, 433420137) index="6" unique_id=31586736]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate" unique_id=928218785]
@@ -406,7 +441,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate2" unique_id=25528452 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate2/Crate/SalvageCrate" parent_id_path=PackedInt32Array(25528452, 411684520) index="6" unique_id=791211518]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate2/Crate/SalvageCrate" parent_id_path=PackedInt32Array(25528452, 433420137) index="6" unique_id=31586736]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate2" unique_id=1626049299]
@@ -421,7 +456,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate3" unique_id=557819000 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate3/Crate/SalvageCrate" parent_id_path=PackedInt32Array(557819000, 411684520) index="6" unique_id=791211518]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate3/Crate/SalvageCrate" parent_id_path=PackedInt32Array(557819000, 433420137) index="6" unique_id=31586736]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate3" unique_id=1956305216]
@@ -495,7 +530,7 @@ salvage_id = 6
 [node name="PowerCartridge" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge" unique_id=335742925 instance=ExtResource("14_cvpot")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(335742925, 59942552) index="1" unique_id=775115942]
+[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(335742925, 1524768584) index="1" unique_id=1882366971]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge" unique_id=114901935]
@@ -511,7 +546,7 @@ salvage_id = 6
 [node name="PowerCartridge" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2" unique_id=1003967856 instance=ExtResource("14_cvpot")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1003967856, 59942552) index="1" unique_id=775115942]
+[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1003967856, 1524768584) index="1" unique_id=1882366971]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2" unique_id=134548005]
@@ -530,7 +565,7 @@ salvage_id = 7
 [node name="RelayModule" parent="SalvagePickups/RelayModulePickups/RelayModule" unique_id=447956856 instance=ExtResource("15_l5jlt")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(447956856, 922841660) index="5" unique_id=2086858288]
+[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(447956856, 602076289) index="5" unique_id=336635894]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule" unique_id=2009356180]
@@ -546,7 +581,7 @@ salvage_id = 7
 [node name="RelayModule" parent="SalvagePickups/RelayModulePickups/RelayModule2" unique_id=1659499748 instance=ExtResource("15_l5jlt")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule2/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1659499748, 922841660) index="5" unique_id=2086858288]
+[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule2/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1659499748, 602076289) index="5" unique_id=336635894]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule2" unique_id=585443959]
@@ -674,23 +709,120 @@ shape = SubResource("BoxShape3D_ll8dd")
 
 [node name="AvionicsTrayPickups" type="Node3D" parent="SalvagePickups" unique_id=1864497683]
 
-[node name="AvionicsTray" type="StaticBody3D" parent="SalvagePickups/AvionicsTrayPickups" unique_id=1393092724]
+[node name="AvionicsTray" type="StaticBody3D" parent="SalvagePickups/AvionicsTrayPickups" unique_id=1393092724 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.87604, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 18
 
 [node name="AvionicsTray" parent="SalvagePickups/AvionicsTrayPickups/AvionicsTray" unique_id=488211589 instance=ExtResource("30_rl3to")]
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/AvionicsTrayPickups/AvionicsTray" unique_id=971188421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024963379, 0.17886353, 0)
+shape = SubResource("BoxShape3D_7d38b")
+
 [node name="BreakerPanelPickups" type="Node3D" parent="SalvagePickups" unique_id=1609443617]
 
-[node name="BridgeTransciever" type="Node3D" parent="SalvagePickups" unique_id=626810216]
+[node name="BreakerPanel" type="StaticBody3D" parent="SalvagePickups/BreakerPanelPickups" unique_id=1310778302 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.94568, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 19
 
-[node name="CargoTensioner" type="Node3D" parent="SalvagePickups" unique_id=249507712]
+[node name="BreakerPanel" parent="SalvagePickups/BreakerPanelPickups/BreakerPanel" unique_id=1918310630 instance=ExtResource("31_7liwe")]
 
-[node name="DuctElbow" type="Node3D" parent="SalvagePickups" unique_id=419031791]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/BreakerPanelPickups/BreakerPanel" unique_id=802540353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015075684, 0.5263443, -0.040771484)
+shape = SubResource("BoxShape3D_kgoga")
 
-[node name="Generator" type="Node3D" parent="SalvagePickups" unique_id=936780354]
+[node name="TranscieverPickups" type="Node3D" parent="SalvagePickups" unique_id=626810216]
 
-[node name="HeatExchanger" type="Node3D" parent="SalvagePickups" unique_id=867656779]
+[node name="Transciever" type="StaticBody3D" parent="SalvagePickups/TranscieverPickups" unique_id=506970931 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.06775, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 20
 
-[node name="NavigationTerminal" type="Node3D" parent="SalvagePickups" unique_id=655583290]
+[node name="BridgeTransciever" parent="SalvagePickups/TranscieverPickups/Transciever" unique_id=1226297122 instance=ExtResource("32_2e6sl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/TranscieverPickups/Transciever" unique_id=366142144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00030517578, 0.20214844, 0.022735596)
+shape = SubResource("BoxShape3D_1ishq")
+
+[node name="CargoTensionerPickups" type="Node3D" parent="SalvagePickups" unique_id=249507712]
+
+[node name="CargoTensioner" type="StaticBody3D" parent="SalvagePickups/CargoTensionerPickups" unique_id=1884248143 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.37666, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 21
+
+[node name="CargoTensioner" parent="SalvagePickups/CargoTensionerPickups/CargoTensioner" unique_id=1178734359 instance=ExtResource("33_d6xkk")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CargoTensionerPickups/CargoTensioner" unique_id=1354637995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017944336, 0.22747803, -0.01928711)
+shape = SubResource("BoxShape3D_dwh6a")
+
+[node name="DuctElbowPickups" type="Node3D" parent="SalvagePickups" unique_id=419031791]
+
+[node name="DuctElbow" type="StaticBody3D" parent="SalvagePickups/DuctElbowPickups" unique_id=499620752 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.76862, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 22
+
+[node name="DuctElbow" parent="SalvagePickups/DuctElbowPickups/DuctElbow" unique_id=1805133855 instance=ExtResource("34_m4sxc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/DuctElbowPickups/DuctElbow" unique_id=539055518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41885376, 0.610199, 0.004058838)
+shape = SubResource("BoxShape3D_lngwd")
+
+[node name="DuctStraightPickups" type="Node3D" parent="SalvagePickups" unique_id=196237828]
+
+[node name="DuctStraight" type="StaticBody3D" parent="SalvagePickups/DuctStraightPickups" unique_id=1329511616 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.69124, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 23
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/DuctStraightPickups/DuctStraight" unique_id=149731144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9169159, 0.27964592, -0.00021362305)
+shape = SubResource("BoxShape3D_q63ev")
+
+[node name="StraightDuct" parent="SalvagePickups/DuctStraightPickups/DuctStraight" unique_id=152758935 instance=ExtResource("35_2v0ue")]
+
+[node name="GeneratorPickups" type="Node3D" parent="SalvagePickups" unique_id=936780354]
+
+[node name="Generator" type="StaticBody3D" parent="SalvagePickups/GeneratorPickups" unique_id=1423569054 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.32404, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 24
+
+[node name="Generator" parent="SalvagePickups/GeneratorPickups/Generator" unique_id=510095913 instance=ExtResource("36_yised")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/GeneratorPickups/Generator" unique_id=489018586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10070801, 0.69810486, -0.008422852)
+shape = SubResource("BoxShape3D_oytmd")
+
+[node name="HeatExchangerPickups" type="Node3D" parent="SalvagePickups" unique_id=867656779]
+
+[node name="HeatExchanger" type="StaticBody3D" parent="SalvagePickups/HeatExchangerPickups" unique_id=561051164 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.36072, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 25
+
+[node name="HeatExchanger" parent="SalvagePickups/HeatExchangerPickups/HeatExchanger" unique_id=63996107 instance=ExtResource("37_34re1")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/HeatExchangerPickups/HeatExchanger" unique_id=1349306082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.039489746, 0.6717529, 0.09631348)
+shape = SubResource("BoxShape3D_psy52")
+
+[node name="NavigationTerminalPickups" type="Node3D" parent="SalvagePickups" unique_id=655583290]
+
+[node name="NavigationTerminal" type="StaticBody3D" parent="SalvagePickups/NavigationTerminalPickups" unique_id=2107295687 groups=["salvageable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.72174, 0, 0)
+script = ExtResource("3_gcj3a")
+salvage_id = 26
+
+[node name="NavigationTerminal" parent="SalvagePickups/NavigationTerminalPickups/NavigationTerminal" unique_id=1570772420 instance=ExtResource("38_75iyl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/NavigationTerminalPickups/NavigationTerminal" unique_id=1875544214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010559082, 0.78015137, 0.09106445)
+shape = SubResource("BoxShape3D_qhn2n")
 
 [editable path="PlayerShip"]
 [editable path="SalvagePickups/CratePickups/Crate/Crate"]
