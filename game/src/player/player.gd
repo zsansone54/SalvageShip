@@ -85,7 +85,12 @@ func _physics_process(delta: float) -> void:
 		hud.hideui()
 		return
 
-	if aimed_target.is_in_group("tool_barrier"):
+	if aimed_target.is_in_group("ship_door_button"):
+		_reset_hold()
+		hud.showui(str(aimed_target.call("get_prompt")), 0.0)
+		if Input.is_action_just_pressed("interact"):
+			aimed_target.call("interact")
+	elif aimed_target.is_in_group("tool_barrier"):
 		handle_barrier_interaction(aimed_target, delta)
 	elif aimed_target.is_in_group("salvageable"):
 		handle_salvage_interaction(aimed_target, delta)

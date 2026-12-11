@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dwsitmi70ool5" path="res://assets/custom/RelayModule.glb" id="15_l5jlt"]
 [ext_resource type="PackedScene" uid="uid://c3am587n7gh7g" path="res://assets/custom/HydraulicPump.glb" id="16_cwxnf"]
 [ext_resource type="PackedScene" uid="uid://cyqvy5xax65ie" path="res://assets/custom/level.glb" id="18_l5jlt"]
+[ext_resource type="PackedScene" uid="uid://c6c424qat354k" path="res://assets/custom/rear_hatch/RearHatch.glb" id="20_34re1"]
 [ext_resource type="PackedScene" uid="uid://p038jqef5b85" path="res://assets/custom/Locker.glb" id="21_xowm4"]
 [ext_resource type="PackedScene" uid="uid://kgondqhonjgh" path="res://assets/custom/PipeRun.glb" id="23_7liwe"]
 [ext_resource type="PackedScene" uid="uid://nomptq6smk8h" path="res://assets/custom/BunkBed.glb" id="24_rcxir"]
@@ -397,6 +398,8 @@ shape = SubResource("BoxShape3D_vmrl6")
 
 [node name="InstalledCartridge" parent="PlayerShip/RepairConsole" unique_id=1795653672 instance=ExtResource("10_x1f1g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.6141775, 4.319496)
+
+[node name="RearHatch" parent="PlayerShip" unique_id=77972702 instance=ExtResource("20_34re1")]
 
 [node name="SalvagePickups" type="Node3D" parent="." unique_id=1357788958]
 
