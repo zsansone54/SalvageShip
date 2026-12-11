@@ -22,3 +22,6 @@ https://pixabay.com/music/ambient-suspense-sci-fi-underscore-music-loop-300215/
 
 UI assets + font
 https://kenney.nl/assets/ui-pack-sci-fi
+
+UI sounds
+https://kenney.nl/assets/ui-audio
