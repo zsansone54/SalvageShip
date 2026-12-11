@@ -9,9 +9,9 @@ var hold_progress: float = 0.0
 @export var acceleration: float = 35.0
 @export var jump_velocity: float = 4.5
 
-@onready var head = $Head
-@onready var camera = $Head/Camera3D
-@onready var interaction_raycast = $Head/Camera3D/InteractionRaycast
+@onready var head: Node3D = $Head
+@onready var camera: Camera3D = $Head/Camera3D
+@onready var interaction_raycast: RayCast3D = $Head/Camera3D/InteractionRaycast
 @onready var hud = $Hud
 @onready var flashlight: SpotLight3D = $Head/Camera3D/Flashlight
 
@@ -37,13 +37,12 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("flashlight"):
 		if GameManager.has_upgrade("flashlight"):
 			flashlight.visible = not flashlight.visible
-
 		return
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		head.rotate_y(-event.relative.x * mouse_sensitivity)
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-80), deg_to_rad(80))
+		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 
 	if event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -51,6 +50,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if hud.is_menu_open():
+		_reset_hold()
 		return
 
 	if not is_on_floor():
@@ -60,44 +60,34 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 
 	input_direction = Input.get_vector("left", "right", "up", "down")
-	var direction = (head.transform.basis * Vector3(input_direction.x, 0, input_direction.y)).normalized()
+	var direction := (
+		head.transform.basis * Vector3(input_direction.x, 0.0, input_direction.y)
+	).normalized()
 
-	var mobility_level := GameManager.get_upgrade_level("movement_speed")
-	var target_velocity = direction * speed * (1.0 + 0.08 * mobility_level)
-	var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
+	var mobility_level: int = GameManager.get_upgrade_level("movement_speed")
+	var target_velocity := direction * speed * (1.0 + 0.08 * mobility_level)
+	var horizontal_velocity := Vector3(velocity.x, 0.0, velocity.z)
 
 	if is_on_floor():
-		if direction:
-			horizontal_velocity = horizontal_velocity.move_toward(
-				target_velocity,
-				acceleration * delta
-			)
-		else:
-			horizontal_velocity = horizontal_velocity.move_toward(
-				Vector3.ZERO,
-				acceleration * delta
-			)
-
+		horizontal_velocity = horizontal_velocity.move_toward(
+			target_velocity,
+			acceleration * delta
+		)
 		velocity.x = horizontal_velocity.x
 		velocity.z = horizontal_velocity.z
 
 	move_and_slide()
 
-	if not interaction_raycast.is_colliding():
-		hud.hideui()
-		hold_target = null
-		hold_progress = 0.0
-		return
-
 	var aimed_target := interaction_raycast.get_collider() as Node
 
-	if aimed_target == null or not aimed_target.has_method("interact"):
+	if not is_instance_valid(aimed_target) or not aimed_target.has_method("interact"):
+		_reset_hold()
 		hud.hideui()
-		hold_target = null
-		hold_progress = 0.0
 		return
 
-	if aimed_target.is_in_group("salvageable"):
+	if aimed_target.is_in_group("tool_barrier"):
+		handle_barrier_interaction(aimed_target, delta)
+	elif aimed_target.is_in_group("salvageable"):
 		handle_salvage_interaction(aimed_target, delta)
 	elif aimed_target.is_in_group("recycler"):
 		handle_recycler_interaction(aimed_target, delta)
@@ -106,20 +96,44 @@ func _physics_process(delta: float) -> void:
 	elif aimed_target.is_in_group("repair_console"):
 		handle_repair_interaction(aimed_target, delta)
 	else:
+		_reset_hold()
 		hud.hideui()
-		hold_target = null
+
+
+func _reset_hold() -> void:
+	hold_target = null
+	hold_progress = 0.0
+
+
+func _hold_interact(target: Node, delta: float, duration: float, prompt: String) -> bool:
+	if hold_target != target:
+		hold_target = target
 		hold_progress = 0.0
 
+	if Input.is_action_pressed("interact"):
+		hold_progress += delta
+	else:
+		hold_progress = 0.0
 
-func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
+	var hold_time := maxf(duration, 0.01)
+	var progress_percent := minf(hold_progress / hold_time, 1.0) * 100.0
+	hud.showui(prompt, progress_percent)
+
+	if hold_progress < hold_time:
+		return false
+
+	_reset_hold()
+	return true
+
+
+func handle_salvage_interaction(target: Node, delta: float) -> void:
 	var interaction_message := "Hold E to dismantle"
-	var tool_id: String = aimed_target.call("get_required_tool")
-	var tool_level := GameManager.get_upgrade_level(tool_id)
+	var tool_id: String = target.call("get_required_tool")
+	var tool_level: int = GameManager.get_upgrade_level(tool_id)
 
 	if not tool_id.is_empty():
 		if tool_level == 0:
-			hold_target = null
-			hold_progress = 0.0
+			_reset_hold()
 			hud.showui("Requires %s" % tool_id.capitalize(), 0.0)
 			return
 
@@ -127,37 +141,22 @@ func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
 			interaction_message = "Hold E to unbolt"
 		else:
 			interaction_message = "Hold E to cut free"
-	elif aimed_target.is_in_group("pickupable"):
+	elif target.is_in_group("pickupable"):
 		interaction_message = "Hold E to pick up"
 
-	if aimed_target != hold_target:
-		hold_target = aimed_target
-		hold_progress = 0.0
+	var dismantle_time: float = target.get("dismantle_time")
 
-	var dismantle_time := maxf(float(hold_target.get("dismantle_time")), 0.01)
 	if tool_id == "power_drill" or tool_id == "angle_grinder":
 		if tool_level == 2:
 			dismantle_time *= 0.8
 		elif tool_level >= 3:
 			dismantle_time *= 0.65
 
-	if Input.is_action_pressed("interact"):
-		hold_progress += delta
-	else:
-		hold_progress = 0.0
-
-	var progress_percent := (hold_progress / dismantle_time) * 100.0
-	hud.showui(_with_visor_info(aimed_target, interaction_message), progress_percent)
-
-	if hold_progress < dismantle_time:
+	var prompt := _with_visor_info(target, interaction_message)
+	if not _hold_interact(target, delta, dismantle_time, prompt):
 		return
 
-	var completed_target := hold_target
-	hold_target = null
-	hold_progress = 0.0
-
-	var was_salvaged: bool = completed_target.call("interact")
-
+	var was_salvaged: bool = target.call("interact")
 	if was_salvaged:
 		hud.hideui()
 
@@ -166,8 +165,8 @@ func _with_visor_info(target: Node, prompt: String) -> String:
 	if not GameManager.has_upgrade("price_visor"):
 		return prompt
 
-	var salvage_id := int(target.get("salvage_id"))
-	var item := GameManager.get_salvage_data(salvage_id)
+	var salvage_id: int = target.get("salvage_id")
+	var item: Dictionary = GameManager.get_salvage_data(salvage_id)
 
 	if item.is_empty():
 		return prompt
@@ -177,100 +176,73 @@ func _with_visor_info(target: Node, prompt: String) -> String:
 		value_text = "%d credits" % int(item["credit_value"])
 
 	return "%s · %s · %d space\n%s" % [
-		item["display_name"], value_text, int(item["inventory_size"]), prompt
+		item["display_name"],
+		value_text,
+		int(item["inventory_size"]),
+		prompt
 	]
 
 
-func handle_recycler_interaction(aimed_target: Node, delta: float) -> void:
-	if aimed_target != hold_target:
-		hold_target = aimed_target
-		hold_progress = 0.0
+func handle_barrier_interaction(target: Node, delta: float) -> void:
+	var tool_id: String = target.get("required_tool")
 
-	var recycle_time: float = aimed_target.get("recycle_time")
-
-	if Input.is_action_pressed("interact"):
-		hold_progress += delta
-	else:
-		hold_progress = 0.0
-
-	var progress_percent := (hold_progress / recycle_time) * 100.0
-	hud.showui("Hold E to recycle salvage", progress_percent)
-
-	if hold_progress < recycle_time:
+	if not GameManager.has_upgrade(tool_id):
+		_reset_hold()
+		hud.showui("Requires %s" % tool_id.capitalize(), 0.0)
 		return
 
-	var completed_target := hold_target
-	hold_target = null
-	hold_progress = 0.0
-	hud.hideui()
+	var clear_time: float = target.get("clear_time")
+	var prompt := "Hold E to unbolt barrier"
 
-	completed_target.call("interact", hud)
+	if tool_id == "angle_grinder":
+		prompt = "Hold E to cut grille"
 
-
-func handle_replicator_interaction(aimed_target: Node, delta: float) -> void:
-	if aimed_target != hold_target:
-		hold_target = aimed_target
-		hold_progress = 0.0
-
-	var replicate_time: float = aimed_target.get("replicate_time")
-
-	if Input.is_action_pressed("interact"):
-		hold_progress += delta
-	else:
-		hold_progress = 0.0
-
-	var progress_percent := (hold_progress / replicate_time) * 100.0
-	hud.showui("Hold E to purchase upgrades", progress_percent)
-
-	if hold_progress < replicate_time:
+	if not _hold_interact(target, delta, clear_time, prompt):
 		return
 
-	var completed_target := hold_target
-	hold_target = null
-	hold_progress = 0.0
+	if target.call("interact"):
+		hud.hideui()
+
+
+func handle_recycler_interaction(target: Node, delta: float) -> void:
+	var recycle_time: float = target.get("recycle_time")
+
+	if not _hold_interact(target, delta, recycle_time, "Hold E to recycle salvage"):
+		return
+
 	hud.hideui()
+	target.call("interact", hud)
 
-	completed_target.call("interact", hud)
 
+func handle_replicator_interaction(target: Node, delta: float) -> void:
+	var replicate_time: float = target.get("replicate_time")
 
-func _on_mouse_sensitivity_changed(new_sensitivity: float) -> void:
-	mouse_sensitivity = new_sensitivity
+	if not _hold_interact(target, delta, replicate_time, "Hold E to purchase upgrades"):
+		return
+
+	hud.hideui()
+	target.call("interact", hud)
 
 
 func handle_repair_interaction(target: Node, delta: float) -> void:
 	if target.get("repaired"):
-		hold_target = null
-		hold_progress = 0.0
+		_reset_hold()
 		hud.showui("Ship already repaired", 0.0)
 		return
 
 	if not GameManager.inventory.has(GameManager.ENGINE_CARTRIDGE_ID):
-		hold_target = null
-		hold_progress = 0.0
+		_reset_hold()
 		hud.showui("Requires Engine Service Cartridge", 0.0)
 		return
 
-	if hold_target != target:
-		hold_target = target
-		hold_progress = 0.0
+	var repair_time: float = target.get("repair_time")
 
-	var repair_time := maxf(float(target.get("repair_time")), 0.01)
-
-	if Input.is_action_pressed("interact"):
-		hold_progress += delta
-	else:
-		hold_progress = 0.0
-
-	hud.showui(
-		"Hold E to install cartridge",
-		minf(hold_progress / repair_time, 1.0) * 100.0
-	)
-
-	if hold_progress < repair_time:
+	if not _hold_interact(target, delta, repair_time, "Hold E to install cartridge"):
 		return
-
-	hold_target = null
-	hold_progress = 0.0
 
 	if target.call("interact"):
 		hud.open_win_menu()
+
+
+func _on_mouse_sensitivity_changed(new_sensitivity: float) -> void:
+	mouse_sensitivity = new_sensitivity

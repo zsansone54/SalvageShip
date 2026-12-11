@@ -233,6 +233,7 @@ shape = SubResource("BoxShape3D_0gh6s")
 [node name="MaintenanceBarrier" type="StaticBody3D" parent="CargoShip" unique_id=1234534300 groups=["tool_barrier"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07225084, -12.145065)
 script = ExtResource("8_m4sxc")
+required_tool = "angle_grinder"
 
 [node name="MaintenanceBarrier" parent="CargoShip/MaintenanceBarrier" unique_id=391108304 instance=ExtResource("10_yised")]
 transform = Transform3D(1.35, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -244,6 +245,7 @@ shape = SubResource("BoxShape3D_0dxpf")
 [node name="MaintenanceBarrier2" type="StaticBody3D" parent="CargoShip" unique_id=513954598 groups=["tool_barrier"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07225084, -40.313816)
 script = ExtResource("8_m4sxc")
+required_tool = "angle_grinder"
 
 [node name="MaintenanceBarrier" parent="CargoShip/MaintenanceBarrier2" unique_id=1190199691 instance=ExtResource("10_yised")]
 transform = Transform3D(1.65, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.14398062, 0)

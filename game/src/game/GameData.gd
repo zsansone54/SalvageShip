@@ -6,28 +6,60 @@ static func data() -> Dictionary:
 	return {
 		"game_version": "0.4",
 		"initial_values": {
-			"starting_credits": 40000,
+			"starting_credits": 0,
 			"starting_capacity": 10
 		},
-		# The array index is the salvage_id on each StaticBody3D.
+		# The array index is the salvage_id set on each StaticBody3D.
 		"salvage_items": [
-			{"display_name": "Test Crate", "credit_value": 25, "inventory_size": 1}, # 0
-			{"display_name": "Test Orb", "credit_value": 40, "inventory_size": 2}, # 1
-			{"display_name": "Copper Wire", "credit_value": 10, "inventory_size": 1}, # 2
-			{"display_name": "Crate", "credit_value": 20, "inventory_size": 2}, # 3
-			{"display_name": "Pressure Canister", "credit_value": 30, "inventory_size": 2}, # 4
-			{"display_name": "Coolant Filter", "credit_value": 20, "inventory_size": 1}, # 5
-			{"display_name": "Power Cartridge", "credit_value": 50, "inventory_size": 3}, # 6
-			{"display_name": "Relay Module", "credit_value": 15, "inventory_size": 1}, # 7
+			{
+				"display_name": "Test Crate", # 0
+				"credit_value": 25,
+				"inventory_size": 1
+			},
+			{
+				"display_name": "Test Orb", # 1
+				"credit_value": 40,
+				"inventory_size": 2
+			},
+			{
+				"display_name": "Copper Wire", # 2
+				"credit_value": 5,
+				"inventory_size": 1
+			},
+			{
+				"display_name": "Crate", # 3
+				"credit_value": 9,
+				"inventory_size": 2
+			},
+			{
+				"display_name": "Pressure Canister", # 4
+				"credit_value": 14,
+				"inventory_size": 2
+			},
+			{
+				"display_name": "Coolant Filter", # 5
+				"credit_value": 9,
+				"inventory_size": 1
+			},
+			{
+				"display_name": "Power Cartridge", # 6
+				"credit_value": 24,
+				"inventory_size": 3
+			},
+			{
+				"display_name": "Relay Module", # 7
+				"credit_value": 7,
+				"inventory_size": 1
+			},
 			{
 				"display_name": "Hydraulic Pump", # 8
-				"credit_value": 60,
+				"credit_value": 360,
 				"inventory_size": 4,
-				"required_tool": "plasma_cutter"
+				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Pipes", # 9
-				"credit_value": 45,
+				"credit_value": 280,
 				"inventory_size": 3,
 				"required_tool": "angle_grinder"
 			},
@@ -39,77 +71,93 @@ static func data() -> Dictionary:
 			},
 			{
 				"display_name": "Locker", # 11
-				"credit_value": 35,
+				"credit_value": 52,
 				"inventory_size": 3,
 				"required_tool": "power_drill"
 			},
 			{
 				"display_name": "Bed", # 12
-				"credit_value": 30,
+				"credit_value": 45,
 				"inventory_size": 3,
 				"required_tool": "power_drill"
 			},
 			{
 				"display_name": "Desk", # 13
-				"credit_value": 25,
+				"credit_value": 38,
 				"inventory_size": 2,
 				"required_tool": "power_drill"
 			},
 			{
 				"display_name": "Galley", # 14
-				"credit_value": 55,
+				"credit_value": 90,
 				"inventory_size": 5,
 				"required_tool": "power_drill"
 			},
 			{
 				"display_name": "Table", # 15
-				"credit_value": 35,
+				"credit_value": 60,
 				"inventory_size": 4,
 				"required_tool": "power_drill"
 			},
-			{"display_name": "Chair", "credit_value": 8, "inventory_size": 1}, # 16
+			{
+				"display_name": "Chair", # 16
+				"credit_value": 12,
+				"inventory_size": 1
+			},
 			{
 				"display_name": "Couch", # 17
-				"credit_value": 30,
+				"credit_value": 60,
 				"inventory_size": 4,
 				"required_tool": "power_drill"
 			},
-			{"display_name": "Avionics Tray", "credit_value": 22, "inventory_size": 2}, # 18
+			{
+				"display_name": "Avionics Tray", # 18
+				"credit_value": 14,
+				"inventory_size": 2
+			},
 			{
 				"display_name": "Breaker Panel", # 19
-				"credit_value": 30,
+				"credit_value": 250,
 				"inventory_size": 2,
 				"required_tool": "power_drill"
 			},
-			{"display_name": "Transceiver", "credit_value": 18, "inventory_size": 1}, # 20
-			{"display_name": "Tensioner", "credit_value": 12, "inventory_size": 1}, # 21
+			{
+				"display_name": "Transceiver", # 20
+				"credit_value": 25,
+				"inventory_size": 1
+			},
+			{
+				"display_name": "Tensioner", # 21
+				"credit_value": 7,
+				"inventory_size": 1
+			},
 			{
 				"display_name": "Duct Elbow", # 22
-				"credit_value": 40,
+				"credit_value": 295,
 				"inventory_size": 3,
 				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Duct Straight", # 23
-				"credit_value": 30,
+				"credit_value": 255,
 				"inventory_size": 2,
 				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Generator", # 24
-				"credit_value": 75,
+				"credit_value": 410,
 				"inventory_size": 5,
-				"required_tool": "plasma_cutter"
+				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Heat Exchanger", # 25
-				"credit_value": 55,
+				"credit_value": 355,
 				"inventory_size": 4,
 				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Navigation Terminal", # 26
-				"credit_value": 45,
+				"credit_value": 65,
 				"inventory_size": 3,
 				"required_tool": "power_drill"
 			}
@@ -119,7 +167,7 @@ static func data() -> Dictionary:
 				"id": "cargo_expansion",
 				"display_name": "Cargo Expansion",
 				"description": "Increases your salvage capacity by 5 per level.",
-				"costs": [75, 550, 700, 900, 1150],
+				"costs": [40, 50, 65, 220, 235],
 				"effect": "inventory_capacity",
 				"amount_per_level": 5
 			},
@@ -127,43 +175,43 @@ static func data() -> Dictionary:
 				"id": "flashlight",
 				"display_name": "Helmet Flashlight",
 				"description": "Press F to toggle your flashlight.",
-				"costs": [45],
+				"costs": [18],
 				"effect": "flashlight"
 			},
 			{
 				"id": "power_drill",
 				"display_name": "Power Drill",
-				"description": "Unlocks bolted salvage. Levels 2 and 3 reduce dismantle time by 20% and 35%.",
-				"costs": [55, 145, 230],
+				"description": "Unbolts crew bulkheads and bolted salvage. Levels 2 and 3 reduce dismantle time by 20% and 35%.",
+				"costs": [100, 120, 150],
 				"effect": "power_drill"
 			},
 			{
 				"id": "angle_grinder",
 				"display_name": "Angle Grinder",
-				"description": "Unlocks cuttable ducts and pipes. Levels 2 and 3 reduce dismantle time by 20% and 35%.",
-				"costs": [70, 165, 260],
+				"description": "Cuts maintenance grilles and machinery free. Levels 2 and 3 reduce dismantle time by 20% and 35%.",
+				"costs": [370, 400, 455],
 				"effect": "angle_grinder"
 			},
 			{
 				"id": "movement_speed",
 				"display_name": "Mobility Upgrade",
 				"description": "Adds 8% of base movement speed per level.",
-				"costs": [95, 160, 240],
+				"costs": [10, 20, 25],
 				"effect": "movement_speed"
 			},
 			{
 				"id": "price_visor",
 				"display_name": "Price Visor",
 				"description": "Shows the credit value and backpack space of targeted salvage.",
-				"costs": [35],
+				"costs": [20],
 				"effect": "price_visor"
 			},
 			{
 				"id": "plasma_cutter",
 				"display_name": "Plasma Cutter",
-				"description": "Hold E to cut heavy machinery or recover the Engine Service Cartridge.",
-				"costs": [85],
+				"description": "Hold E on the Engine Service Cartridge to cut it free.",
+				"costs": [5200],
 				"effect": "plasma_cutter"
-			},
+			}
 		]
 	}
