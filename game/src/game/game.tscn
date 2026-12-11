@@ -1023,6 +1023,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.57864, 0, 0)
 [node name="HydraulicPump" type="StaticBody3D" parent="SalvagePickups/HydraulicPumpPickups" unique_id=321792205 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.555756, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 3.0
 salvage_id = 8
 
 [node name="HydraulicPump" parent="SalvagePickups/HydraulicPumpPickups/HydraulicPump" unique_id=1247511324 instance=ExtResource("16_cwxnf")]
@@ -1034,6 +1035,7 @@ shape = SubResource("BoxShape3D_cj8jw")
 [node name="HydraulicPump2" type="StaticBody3D" parent="SalvagePickups/HydraulicPumpPickups" unique_id=1171823003 groups=["salvageable"]]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.537486, 0, -50.128838)
 script = ExtResource("3_gcj3a")
+dismantle_time = 3.0
 salvage_id = 8
 
 [node name="HydraulicPump" parent="SalvagePickups/HydraulicPumpPickups/HydraulicPump2" unique_id=2059424713 instance=ExtResource("16_cwxnf")]
@@ -1045,6 +1047,7 @@ shape = SubResource("BoxShape3D_cj8jw")
 [node name="HydraulicPump3" type="StaticBody3D" parent="SalvagePickups/HydraulicPumpPickups" unique_id=1972594784 groups=["salvageable"]]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -33.688812, 0, -50.128838)
 script = ExtResource("3_gcj3a")
+dismantle_time = 3.0
 salvage_id = 8
 
 [node name="HydraulicPump" parent="SalvagePickups/HydraulicPumpPickups/HydraulicPump3" unique_id=947383519 instance=ExtResource("16_cwxnf")]
@@ -1144,6 +1147,7 @@ shape = SubResource("BoxShape3D_khsss")
 [node name="PipeRun" type="StaticBody3D" parent="SalvagePickups/PipeRunPickups" unique_id=493799090 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.23906, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.4
 salvage_id = 9
 
 [node name="PipeRun" parent="SalvagePickups/PipeRunPickups/PipeRun" unique_id=688913747 instance=ExtResource("23_7liwe")]
@@ -1155,6 +1159,7 @@ shape = SubResource("BoxShape3D_a6tt1")
 [node name="PipeRun2" type="StaticBody3D" parent="SalvagePickups/PipeRunPickups" unique_id=251448512 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.441161, 0, -70.279915)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.4
 salvage_id = 9
 
 [node name="PipeRun" parent="SalvagePickups/PipeRunPickups/PipeRun2" unique_id=1472891968 instance=ExtResource("23_7liwe")]
@@ -1166,6 +1171,7 @@ shape = SubResource("BoxShape3D_a6tt1")
 [node name="PipeRun3" type="StaticBody3D" parent="SalvagePickups/PipeRunPickups" unique_id=267431880 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.401881, 0, -70.279915)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.4
 salvage_id = 9
 
 [node name="PipeRun" parent="SalvagePickups/PipeRunPickups/PipeRun3" unique_id=127317821 instance=ExtResource("23_7liwe")]
@@ -1177,6 +1183,7 @@ shape = SubResource("BoxShape3D_a6tt1")
 [node name="PipeRun4" type="StaticBody3D" parent="SalvagePickups/PipeRunPickups" unique_id=1329898520 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.308842, 0, -70.279915)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.4
 salvage_id = 9
 
 [node name="PipeRun" parent="SalvagePickups/PipeRunPickups/PipeRun4" unique_id=1675675708 instance=ExtResource("23_7liwe")]
@@ -1188,6 +1195,7 @@ shape = SubResource("BoxShape3D_a6tt1")
 [node name="PipeRun5" type="StaticBody3D" parent="SalvagePickups/PipeRunPickups" unique_id=1889865405 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.348122, 0, -70.279915)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.4
 salvage_id = 9
 
 [node name="PipeRun" parent="SalvagePickups/PipeRunPickups/PipeRun5" unique_id=876589223 instance=ExtResource("23_7liwe")]
@@ -1201,6 +1209,7 @@ shape = SubResource("BoxShape3D_a6tt1")
 [node name="BundBed" type="StaticBody3D" parent="SalvagePickups/BunkBedPickups" unique_id=1915902631 groups=["salvageable"]]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 111.0862, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.0
 salvage_id = 12
 
 [node name="BunkBed" parent="SalvagePickups/BunkBedPickups/BundBed" unique_id=1701540291 instance=ExtResource("24_rcxir")]
@@ -1212,6 +1221,7 @@ shape = SubResource("BoxShape3D_wetsa")
 [node name="BundBed2" type="StaticBody3D" parent="SalvagePickups/BunkBedPickups" unique_id=1974513069 groups=["salvageable"]]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -12.332356, 5.688493, -50.407887)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.0
 salvage_id = 12
 
 [node name="BunkBed" parent="SalvagePickups/BunkBedPickups/BundBed2" unique_id=153834553 instance=ExtResource("24_rcxir")]
@@ -1223,6 +1233,7 @@ shape = SubResource("BoxShape3D_wetsa")
 [node name="BundBed3" type="StaticBody3D" parent="SalvagePickups/BunkBedPickups" unique_id=22828070 groups=["salvageable"]]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -12.332356, 5.688493, -69.33948)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.0
 salvage_id = 12
 
 [node name="BunkBed" parent="SalvagePickups/BunkBedPickups/BundBed3" unique_id=956749156 instance=ExtResource("24_rcxir")]
@@ -1234,6 +1245,7 @@ shape = SubResource("BoxShape3D_wetsa")
 [node name="BundBed4" type="StaticBody3D" parent="SalvagePickups/BunkBedPickups" unique_id=1945146482 groups=["salvageable"]]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -12.332356, 5.688493, -58.351025)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.0
 salvage_id = 12
 
 [node name="BunkBed" parent="SalvagePickups/BunkBedPickups/BundBed4" unique_id=680949546 instance=ExtResource("24_rcxir")]
@@ -1245,6 +1257,7 @@ shape = SubResource("BoxShape3D_wetsa")
 [node name="BundBed5" type="StaticBody3D" parent="SalvagePickups/BunkBedPickups" unique_id=1034302599 groups=["salvageable"]]
 transform = Transform3D(-2.1999917, 0, 0.0060353223, 0, 2.2, 0, -0.0060353223, 0, -2.1999917, 12.084242, 5.7147856, -61.68111)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.0
 salvage_id = 12
 
 [node name="BunkBed" parent="SalvagePickups/BunkBedPickups/BundBed5" unique_id=1281478209 instance=ExtResource("24_rcxir")]
@@ -1258,6 +1271,7 @@ shape = SubResource("BoxShape3D_wetsa")
 [node name="Desk" type="StaticBody3D" parent="SalvagePickups/DeskPickups" unique_id=349683834 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.00952, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.6
 salvage_id = 13
 
 [node name="Desk" parent="SalvagePickups/DeskPickups/Desk" unique_id=1911168555 instance=ExtResource("25_gu4qb")]
@@ -1269,6 +1283,7 @@ shape = SubResource("BoxShape3D_ly5yc")
 [node name="Desk2" type="StaticBody3D" parent="SalvagePickups/DeskPickups" unique_id=102628867 groups=["salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -4.8269577, 5.6935577, -50.532303)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.6
 salvage_id = 13
 
 [node name="Desk" parent="SalvagePickups/DeskPickups/Desk2" unique_id=1622264641 instance=ExtResource("25_gu4qb")]
@@ -1280,6 +1295,7 @@ shape = SubResource("BoxShape3D_ly5yc")
 [node name="Desk3" type="StaticBody3D" parent="SalvagePickups/DeskPickups" unique_id=199088489 groups=["salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -4.8269577, 5.6935577, -69.46388)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.6
 salvage_id = 13
 
 [node name="Desk" parent="SalvagePickups/DeskPickups/Desk3" unique_id=1107204533 instance=ExtResource("25_gu4qb")]
@@ -1291,6 +1307,7 @@ shape = SubResource("BoxShape3D_ly5yc")
 [node name="Desk4" type="StaticBody3D" parent="SalvagePickups/DeskPickups" unique_id=1395723959 groups=["salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -4.8269577, 5.6935577, -58.47543)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.6
 salvage_id = 13
 
 [node name="Desk" parent="SalvagePickups/DeskPickups/Desk4" unique_id=2041587734 instance=ExtResource("25_gu4qb")]
@@ -1302,6 +1319,7 @@ shape = SubResource("BoxShape3D_ly5yc")
 [node name="Desk5" type="StaticBody3D" parent="SalvagePickups/DeskPickups" unique_id=1928349845 groups=["salvageable"]]
 transform = Transform3D(-1.7999932, 0, 0.0049379906, 0, 1.8, 0, -0.0049379906, 0, -1.7999932, 4.5785294, 5.7198505, -61.378426)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.6
 salvage_id = 13
 
 [node name="Desk" parent="SalvagePickups/DeskPickups/Desk5" unique_id=1002119707 instance=ExtResource("25_gu4qb")]
@@ -1315,6 +1333,7 @@ shape = SubResource("BoxShape3D_ly5yc")
 [node name="Galley" type="StaticBody3D" parent="SalvagePickups/GalleyPickups" unique_id=2097543587 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.61329, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.8
 salvage_id = 14
 
 [node name="Galley" parent="SalvagePickups/GalleyPickups/Galley" unique_id=75904915 instance=ExtResource("26_t5ynd")]
@@ -1326,6 +1345,7 @@ shape = SubResource("BoxShape3D_iuh56")
 [node name="Galley2" type="StaticBody3D" parent="SalvagePickups/GalleyPickups" unique_id=647446364 groups=["salvageable"]]
 transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 13.653174, 5.794867, -57.103073)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.8
 salvage_id = 14
 
 [node name="Galley" parent="SalvagePickups/GalleyPickups/Galley2" unique_id=1438215812 instance=ExtResource("26_t5ynd")]
@@ -1337,6 +1357,7 @@ shape = SubResource("BoxShape3D_iuh56")
 [node name="Galley3" type="StaticBody3D" parent="SalvagePickups/GalleyPickups" unique_id=803540342 groups=["salvageable"]]
 transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 13.653174, 5.794867, -46.052246)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.8
 salvage_id = 14
 
 [node name="Galley" parent="SalvagePickups/GalleyPickups/Galley3" unique_id=1469459547 instance=ExtResource("26_t5ynd")]
@@ -1350,6 +1371,7 @@ shape = SubResource("BoxShape3D_iuh56")
 [node name="Table" type="StaticBody3D" parent="SalvagePickups/TablePickups" unique_id=2016997993 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.008224, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 15
 
 [node name="Table" parent="SalvagePickups/TablePickups/Table" unique_id=47297587 instance=ExtResource("27_yi3n0")]
@@ -1361,6 +1383,7 @@ shape = SubResource("BoxShape3D_alnaa")
 [node name="Table2" type="StaticBody3D" parent="SalvagePickups/TablePickups" unique_id=41098489 groups=["salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 7.077197, 5.5946894, -55.744164)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 15
 
 [node name="Table" parent="SalvagePickups/TablePickups/Table2" unique_id=1542592370 instance=ExtResource("27_yi3n0")]
@@ -1374,6 +1397,7 @@ shape = SubResource("BoxShape3D_alnaa")
 [node name="Chair" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=1464375001 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 124.62468, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair" unique_id=1950833713 instance=ExtResource("28_c4ouk")]
@@ -1385,6 +1409,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair2" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=184921126 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-1.8, 0, -1.57361e-07, 0, 1.8, 0, 1.57361e-07, 0, -1.8, -5.1128783, 5.773172, -49.27433)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair2" unique_id=884365943 instance=ExtResource("28_c4ouk")]
@@ -1396,6 +1421,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair3" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=719893677 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-1.8, 0, -1.57361e-07, 0, 1.8, 0, 1.57361e-07, 0, -1.8, -5.1128783, 5.773172, -68.20592)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair3" unique_id=2078088273 instance=ExtResource("28_c4ouk")]
@@ -1407,6 +1433,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair4" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=633797718 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-1.8, 0, -1.57361e-07, 0, 1.8, 0, 1.57361e-07, 0, -1.8, -5.1128783, 5.773172, -57.217464)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair4" unique_id=393526751 instance=ExtResource("28_c4ouk")]
@@ -1418,6 +1445,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair5" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=1788136410 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1.7999932, 0, -0.004937833, 0, 1.8, 0, 0.004937833, 0, 1.7999932, 4.8679, 5.7994647, -62.6356)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair5" unique_id=2082150555 instance=ExtResource("28_c4ouk")]
@@ -1429,6 +1457,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair6" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=806924781 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1.7999932, 0, -0.004937833, 0, 1.8, 0, 0.004937833, 0, 1.7999932, 6.255438, 5.7994647, -57.435127)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair6" unique_id=1922459409 instance=ExtResource("28_c4ouk")]
@@ -1440,6 +1469,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair9" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=460695065 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-1.8, 0, 1.57361e-07, 0, 1.8, 0, -1.57361e-07, 0, -1.8, 6.255438, 5.7994647, -53.853462)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair9" unique_id=1111760608 instance=ExtResource("28_c4ouk")]
@@ -1451,6 +1481,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair7" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=1994024379 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1.7999932, 0, -0.004937833, 0, 1.8, 0, 0.004937833, 0, 1.7999932, 8.0280075, 5.7994647, -57.435127)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair7" unique_id=1726188116 instance=ExtResource("28_c4ouk")]
@@ -1462,6 +1493,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Chair8" type="StaticBody3D" parent="SalvagePickups/ChairPickups" unique_id=1608728614 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-1.8, 0, 1.57361e-07, 0, 1.8, 0, -1.57361e-07, 0, -1.8, 8.0280075, 5.7994647, -53.685253)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 16
 
 [node name="Chair" parent="SalvagePickups/ChairPickups/Chair8" unique_id=1888831441 instance=ExtResource("28_c4ouk")]
@@ -1475,6 +1507,7 @@ shape = SubResource("BoxShape3D_4eebr")
 [node name="Couch" type="StaticBody3D" parent="SalvagePickups/CouchPickups" unique_id=729638367 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.21242, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.1
 salvage_id = 17
 
 [node name="Couch" parent="SalvagePickups/CouchPickups/Couch" unique_id=181822015 instance=ExtResource("29_e3dug")]
@@ -1486,6 +1519,7 @@ shape = SubResource("BoxShape3D_ll8dd")
 [node name="Couch2" type="StaticBody3D" parent="SalvagePickups/CouchPickups" unique_id=1048807874 groups=["salvageable"]]
 transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, 3.399333, 5.771483, -46.830692)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.1
 salvage_id = 17
 
 [node name="Couch" parent="SalvagePickups/CouchPickups/Couch2" unique_id=1380747990 instance=ExtResource("29_e3dug")]
@@ -1497,6 +1531,7 @@ shape = SubResource("BoxShape3D_ll8dd")
 [node name="Couch3" type="StaticBody3D" parent="SalvagePickups/CouchPickups" unique_id=1144896332 groups=["salvageable"]]
 transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, 7.014123, 5.771483, -46.830692)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.1
 salvage_id = 17
 
 [node name="Couch" parent="SalvagePickups/CouchPickups/Couch3" unique_id=274841079 instance=ExtResource("29_e3dug")]
@@ -1510,6 +1545,7 @@ shape = SubResource("BoxShape3D_ll8dd")
 [node name="AvionicsTray" type="StaticBody3D" parent="SalvagePickups/AvionicsTrayPickups" unique_id=1393092724 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.87604, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.55
 salvage_id = 18
 
 [node name="AvionicsTray" parent="SalvagePickups/AvionicsTrayPickups/AvionicsTray" unique_id=488211589 instance=ExtResource("30_rl3to")]
@@ -1521,6 +1557,7 @@ shape = SubResource("BoxShape3D_7d38b")
 [node name="AvionicsTray2" type="StaticBody3D" parent="SalvagePickups/AvionicsTrayPickups" unique_id=1456322443 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.415663, 0.14035642, -19.283993)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.55
 salvage_id = 18
 
 [node name="AvionicsTray" parent="SalvagePickups/AvionicsTrayPickups/AvionicsTray2" unique_id=275952940 instance=ExtResource("30_rl3to")]
@@ -1532,6 +1569,7 @@ shape = SubResource("BoxShape3D_7d38b")
 [node name="AvionicsTray3" type="StaticBody3D" parent="SalvagePickups/AvionicsTrayPickups" unique_id=581304713 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.415663, 5.6773252, -41.94666)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.55
 salvage_id = 18
 
 [node name="AvionicsTray" parent="SalvagePickups/AvionicsTrayPickups/AvionicsTray3" unique_id=2068547920 instance=ExtResource("30_rl3to")]
@@ -1545,6 +1583,7 @@ shape = SubResource("BoxShape3D_7d38b")
 [node name="BreakerPanel" type="StaticBody3D" parent="SalvagePickups/BreakerPanelPickups" unique_id=1310778302 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.94568, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.4
 salvage_id = 19
 
 [node name="BreakerPanel" parent="SalvagePickups/BreakerPanelPickups/BreakerPanel" unique_id=1918310630 instance=ExtResource("31_7liwe")]
@@ -1556,6 +1595,7 @@ shape = SubResource("BoxShape3D_kgoga")
 [node name="BreakerPanel2" type="StaticBody3D" parent="SalvagePickups/BreakerPanelPickups" unique_id=1580276496 groups=["salvageable"]]
 transform = Transform3D(-1.9999737, 0, -0.010259885, 0, 2, 0, 0.010259885, 0, -1.9999737, 19.493639, 2.3043034, -43.345848)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.4
 salvage_id = 19
 
 [node name="BreakerPanel" parent="SalvagePickups/BreakerPanelPickups/BreakerPanel2" unique_id=728330732 instance=ExtResource("31_7liwe")]
@@ -1567,6 +1607,7 @@ shape = SubResource("BoxShape3D_kgoga")
 [node name="BreakerPanel3" type="StaticBody3D" parent="SalvagePickups/BreakerPanelPickups" unique_id=1515362668 groups=["salvageable"]]
 transform = Transform3D(-1.9999737, 0, -0.010259885, 0, 2, 0, 0.010259885, 0, -1.9999737, -18.591372, 2.3043034, -43.345848)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.4
 salvage_id = 19
 
 [node name="BreakerPanel" parent="SalvagePickups/BreakerPanelPickups/BreakerPanel3" unique_id=141710079 instance=ExtResource("31_7liwe")]
@@ -1580,6 +1621,7 @@ shape = SubResource("BoxShape3D_kgoga")
 [node name="Transciever" type="StaticBody3D" parent="SalvagePickups/TranscieverPickups" unique_id=506970931 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.06775, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 20
 
 [node name="BridgeTransciever" parent="SalvagePickups/TranscieverPickups/Transciever" unique_id=1226297122 instance=ExtResource("32_2e6sl")]
@@ -1591,6 +1633,7 @@ shape = SubResource("BoxShape3D_1ishq")
 [node name="Transciever2" type="StaticBody3D" parent="SalvagePickups/TranscieverPickups" unique_id=1640421331 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9222822, 5.841691, -109.949104)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.45
 salvage_id = 20
 
 [node name="BridgeTransciever" parent="SalvagePickups/TranscieverPickups/Transciever2" unique_id=2109133166 instance=ExtResource("32_2e6sl")]
@@ -1604,6 +1647,7 @@ shape = SubResource("BoxShape3D_1ishq")
 [node name="CargoTensioner" type="StaticBody3D" parent="SalvagePickups/CargoTensionerPickups" unique_id=1884248143 groups=["pickupable", "salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.37666, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.5
 salvage_id = 21
 
 [node name="CargoTensioner" parent="SalvagePickups/CargoTensionerPickups/CargoTensioner" unique_id=1178734359 instance=ExtResource("33_d6xkk")]
@@ -1615,6 +1659,7 @@ shape = SubResource("BoxShape3D_dwh6a")
 [node name="CargoTensioner2" type="StaticBody3D" parent="SalvagePickups/CargoTensionerPickups" unique_id=348736236 groups=["pickupable", "salvageable"]]
 transform = Transform3D(-0.080243334, 0, -0.9967753, 0, 1, 0, 0.9967753, 0, -0.080243334, 14.150174, 2.012618, -25.374716)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.5
 salvage_id = 21
 
 [node name="CargoTensioner" parent="SalvagePickups/CargoTensionerPickups/CargoTensioner2" unique_id=283201690 instance=ExtResource("33_d6xkk")]
@@ -1626,6 +1671,7 @@ shape = SubResource("BoxShape3D_dwh6a")
 [node name="CargoTensioner3" type="StaticBody3D" parent="SalvagePickups/CargoTensionerPickups" unique_id=376169895 groups=["pickupable", "salvageable"]]
 transform = Transform3D(0.9976313, 0, 0.068789, 0, 1, 0, -0.068789, 0, 0.9976313, -9.567091, 2.012618, -19.76451)
 script = ExtResource("3_gcj3a")
+dismantle_time = 0.5
 salvage_id = 21
 
 [node name="CargoTensioner" parent="SalvagePickups/CargoTensionerPickups/CargoTensioner3" unique_id=1725664542 instance=ExtResource("33_d6xkk")]
@@ -1639,6 +1685,7 @@ shape = SubResource("BoxShape3D_dwh6a")
 [node name="DuctElbow" type="StaticBody3D" parent="SalvagePickups/DuctElbowPickups" unique_id=499620752 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.76862, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.2
 salvage_id = 22
 
 [node name="DuctElbow" parent="SalvagePickups/DuctElbowPickups/DuctElbow" unique_id=1805133855 instance=ExtResource("34_m4sxc")]
@@ -1650,6 +1697,7 @@ shape = SubResource("BoxShape3D_lngwd")
 [node name="DuctElbow2" type="StaticBody3D" parent="SalvagePickups/DuctElbowPickups" unique_id=1132047538 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, -0.04283921, 0.99908197, 0, -0.99908197, -0.04283921, 16.355541, 0.63620925, -44.48459)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.2
 salvage_id = 22
 
 [node name="DuctElbow" parent="SalvagePickups/DuctElbowPickups/DuctElbow2" unique_id=1731956025 instance=ExtResource("34_m4sxc")]
@@ -1661,6 +1709,7 @@ shape = SubResource("BoxShape3D_lngwd")
 [node name="DuctElbow3" type="StaticBody3D" parent="SalvagePickups/DuctElbowPickups" unique_id=845283561 groups=["salvageable"]]
 transform = Transform3D(-4.371139e-08, -0.99904823, -0.043619424, 0, -0.043619424, 0.99904823, -1, 4.3669786e-08, 1.9066655e-09, 16.662226, 0.63620925, -50.242172)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.2
 salvage_id = 22
 
 [node name="DuctElbow" parent="SalvagePickups/DuctElbowPickups/DuctElbow3" unique_id=1500957599 instance=ExtResource("34_m4sxc")]
@@ -1672,6 +1721,7 @@ shape = SubResource("BoxShape3D_lngwd")
 [node name="DuctElbow4" type="StaticBody3D" parent="SalvagePickups/DuctElbowPickups" unique_id=1667147192 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, -0.04283921, 0.99908197, 0, -0.99908197, -0.04283921, -21.72947, 0.63620925, -44.48459)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.2
 salvage_id = 22
 
 [node name="DuctElbow" parent="SalvagePickups/DuctElbowPickups/DuctElbow4" unique_id=173945437 instance=ExtResource("34_m4sxc")]
@@ -1683,6 +1733,7 @@ shape = SubResource("BoxShape3D_lngwd")
 [node name="DuctElbow5" type="StaticBody3D" parent="SalvagePickups/DuctElbowPickups" unique_id=1007010230 groups=["salvageable"]]
 transform = Transform3D(-4.371139e-08, -0.99904823, -0.043619424, 0, -0.043619424, 0.99904823, -1, 4.3669786e-08, 1.9066655e-09, -21.422785, 0.63620925, -50.242172)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.2
 salvage_id = 22
 
 [node name="DuctElbow" parent="SalvagePickups/DuctElbowPickups/DuctElbow5" unique_id=1654333325 instance=ExtResource("34_m4sxc")]
@@ -1696,6 +1747,7 @@ shape = SubResource("BoxShape3D_lngwd")
 [node name="DuctStraight" type="StaticBody3D" parent="SalvagePickups/DuctStraightPickups" unique_id=1329511616 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.69124, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 23
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/DuctStraightPickups/DuctStraight" unique_id=149731144]
@@ -1707,6 +1759,7 @@ shape = SubResource("BoxShape3D_q63ev")
 [node name="DuctStraight2" type="StaticBody3D" parent="SalvagePickups/DuctStraightPickups" unique_id=562329760 groups=["salvageable"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.354837, 0.30546325, -47.36116)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 23
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/DuctStraightPickups/DuctStraight2" unique_id=2076942666]
@@ -1718,6 +1771,7 @@ shape = SubResource("BoxShape3D_q63ev")
 [node name="DuctStraight3" type="StaticBody3D" parent="SalvagePickups/DuctStraightPickups" unique_id=961974042 groups=["salvageable"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.354837, 0.30546325, -49.22409)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 23
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/DuctStraightPickups/DuctStraight3" unique_id=1750225325]
@@ -1729,6 +1783,7 @@ shape = SubResource("BoxShape3D_q63ev")
 [node name="DuctStraight4" type="StaticBody3D" parent="SalvagePickups/DuctStraightPickups" unique_id=1595942322 groups=["salvageable"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.730175, 0.30546325, -47.36116)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 23
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/DuctStraightPickups/DuctStraight4" unique_id=1806361981]
@@ -1740,6 +1795,7 @@ shape = SubResource("BoxShape3D_q63ev")
 [node name="DuctStraight5" type="StaticBody3D" parent="SalvagePickups/DuctStraightPickups" unique_id=1005967267 groups=["salvageable"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.730175, 0.30546325, -49.22409)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 23
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/DuctStraightPickups/DuctStraight5" unique_id=1597413212]
@@ -1753,6 +1809,7 @@ shape = SubResource("BoxShape3D_q63ev")
 [node name="Generator" type="StaticBody3D" parent="SalvagePickups/GeneratorPickups" unique_id=1423569054 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.32404, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 3.3
 salvage_id = 24
 
 [node name="Generator" parent="SalvagePickups/GeneratorPickups/Generator" unique_id=510095913 instance=ExtResource("36_yised")]
@@ -1764,6 +1821,7 @@ shape = SubResource("BoxShape3D_oytmd")
 [node name="Generator2" type="StaticBody3D" parent="SalvagePickups/GeneratorPickups" unique_id=1469271528 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.73233, 0, -69.3481)
 script = ExtResource("3_gcj3a")
+dismantle_time = 3.3
 salvage_id = 24
 
 [node name="Generator" parent="SalvagePickups/GeneratorPickups/Generator2" unique_id=1362852194 instance=ExtResource("36_yised")]
@@ -1775,6 +1833,7 @@ shape = SubResource("BoxShape3D_oytmd")
 [node name="Generator3" type="StaticBody3D" parent="SalvagePickups/GeneratorPickups" unique_id=1349023046 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.35268, 0, -69.3481)
 script = ExtResource("3_gcj3a")
+dismantle_time = 3.3
 salvage_id = 24
 
 [node name="Generator" parent="SalvagePickups/GeneratorPickups/Generator3" unique_id=1979065466 instance=ExtResource("36_yised")]
@@ -1788,6 +1847,7 @@ shape = SubResource("BoxShape3D_oytmd")
 [node name="HeatExchanger" type="StaticBody3D" parent="SalvagePickups/HeatExchangerPickups" unique_id=561051164 groups=["salvageable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.36072, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.7
 salvage_id = 25
 
 [node name="HeatExchanger" parent="SalvagePickups/HeatExchangerPickups/HeatExchanger" unique_id=63996107 instance=ExtResource("37_34re1")]
@@ -1799,6 +1859,7 @@ shape = SubResource("BoxShape3D_psy52")
 [node name="HeatExchanger2" type="StaticBody3D" parent="SalvagePickups/HeatExchangerPickups" unique_id=1957614390 groups=["salvageable"]]
 transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, -8.100717, 0.24136949, -43.680573)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.7
 salvage_id = 25
 
 [node name="HeatExchanger" parent="SalvagePickups/HeatExchangerPickups/HeatExchanger2" unique_id=1451694183 instance=ExtResource("37_34re1")]
@@ -1810,6 +1871,7 @@ shape = SubResource("BoxShape3D_psy52")
 [node name="HeatExchanger3" type="StaticBody3D" parent="SalvagePickups/HeatExchangerPickups" unique_id=1493407942 groups=["salvageable"]]
 transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 10.026203, 0.24136949, -43.680573)
 script = ExtResource("3_gcj3a")
+dismantle_time = 2.7
 salvage_id = 25
 
 [node name="HeatExchanger" parent="SalvagePickups/HeatExchangerPickups/HeatExchanger3" unique_id=1056318006 instance=ExtResource("37_34re1")]
@@ -1823,6 +1885,7 @@ shape = SubResource("BoxShape3D_psy52")
 [node name="NavigationTerminal" type="StaticBody3D" parent="SalvagePickups/NavigationTerminalPickups2" unique_id=324737980 groups=["salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 4.7292595, 5.684986, -110.03273)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 26
 
 [node name="NavigationTerminal" parent="SalvagePickups/NavigationTerminalPickups2/NavigationTerminal" unique_id=90827761 instance=ExtResource("38_75iyl")]
@@ -1834,6 +1897,7 @@ shape = SubResource("BoxShape3D_qhn2n")
 [node name="NavigationTerminal3" type="StaticBody3D" parent="SalvagePickups/NavigationTerminalPickups2" unique_id=2122860080 groups=["salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 153.3588, 0, 0)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 26
 
 [node name="NavigationTerminal" parent="SalvagePickups/NavigationTerminalPickups2/NavigationTerminal3" unique_id=1263914239 instance=ExtResource("38_75iyl")]
@@ -1845,6 +1909,7 @@ shape = SubResource("BoxShape3D_qhn2n")
 [node name="NavigationTerminal2" type="StaticBody3D" parent="SalvagePickups/NavigationTerminalPickups2" unique_id=1144905152 groups=["salvageable"]]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -4.755864, 5.684986, -110.03273)
 script = ExtResource("3_gcj3a")
+dismantle_time = 1.8
 salvage_id = 26
 
 [node name="NavigationTerminal" parent="SalvagePickups/NavigationTerminalPickups2/NavigationTerminal2" unique_id=631814434 instance=ExtResource("38_75iyl")]

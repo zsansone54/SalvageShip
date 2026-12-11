@@ -144,6 +144,22 @@ func handle_salvage_interaction(target: Node, delta: float) -> void:
 	elif target.is_in_group("pickupable"):
 		interaction_message = "Hold E to pick up"
 
+	var salvage_id: int = target.get("salvage_id")
+	var item: Dictionary = GameManager.get_salvage_data(salvage_id)
+	var item_size: int = item.get("inventory_size", 0)
+	var free_space: int = GameManager.inventory_capacity - GameManager.inventory_used
+
+	if item_size > free_space:
+		_reset_hold()
+
+		var warning := "Not enough space: needs %d, %d free. Visit the Recycler." % [
+			item_size, free_space
+		]
+		if free_space <= 0:
+			warning = "Backpack full — recycle salvage to make room."
+
+		hud.showui(warning, 0.0)
+		return
 	var dismantle_time: float = target.get("dismantle_time")
 
 	if tool_id == "power_drill" or tool_id == "angle_grinder":
