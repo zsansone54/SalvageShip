@@ -117,3 +117,13 @@ func _on_purchase_button_pressed(upgrade_id: int) -> void:
 func _on_credits_changed(_current_credits: int) -> void:
 	if visible:
 		refresh_menu()
+
+func _play_station_sfx() -> void:
+	var node: Node = station_animation
+	while node != null:
+		var sfx := node.get_node_or_null("CycleSFX") as AudioStreamPlayer3D
+		if sfx != null:
+			sfx.stop()
+			sfx.play()
+			return
+		node = node.get_parent()

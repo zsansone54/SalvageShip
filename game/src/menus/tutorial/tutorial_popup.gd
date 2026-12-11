@@ -6,28 +6,28 @@ const SETTINGS_PATH := "user://settings.cfg"
 
 const PAGES: Array[Dictionary] = [
 	{
-		"title": "Your Ship Needs a Part",
-		"message": "Your ship is stranded. Recover the Engine Service Cartridge from the cargo ship’s engine room, then bring it back to your cockpit to repair your ship."
+		"title": "Seven Minutes to Repair Your Ship",
+		"message": "A sandstorm is headed your way. Recover the Engine Service Cartridge from the wrecked cargo ship and install it in your cockpit before the storm hits. The clock starts when you close this tutorial."
 	},
 	{
-		"title": "Pick Up Loose Salvage",
-		"message": "Use WASD to move and the mouse to look around. Aim your crosshair at loose salvage and hold E until the progress bar fills. Start with the items aboard your ship. The Salvage counter shows how much backpack space you’ve used."
+		"title": "Collect and Recycle Salvage",
+		"message": "Move with WASD and look around with the mouse. Aim at loose salvage and hold E to pick it up. Start aboard your ship, then search the cargo bay across the sand. Bring what you find to your Recycler and select Recycle All to earn credits and empty your backpack."
 	},
 	{
-		"title": "Earn Credits",
-		"message": "Aim at the Recycler and hold E to open it. Choose Recycle All to turn ordinary salvage into credits and free up backpack space. If your backpack fills up, recycle what you’re carrying and go back for more."
+		"title": "Power Drill: Open the Crew Quarters",
+		"message": "Hold E at your Replicator to buy the Power Drill. Hold E at a bolted crew bulkhead to remove it. Inside, use the Drill to salvage lockers, beds, and other bolted furniture. Recycle that salvage to earn enough for the Angle Grinder."
 	},
 	{
-		"title": "Buy the Plasma Cutter",
-		"message": "Hold E at the Replicator to open the upgrade menu. The Plasma Cutter costs 85 credits and is required for the repair. Cargo Expansion gives you more backpack space, and the Helmet Flashlight lights up dark areas. Both are optional. Once you buy the flashlight, press F to toggle it."
+		"title": "Angle Grinder: Clear the Maintenance Grille",
+		"message": "Buy the Angle Grinder and use it to cut through a maintenance grille. Salvage the pipes, ducts, and machinery inside. Maintenance salvage is worth much more than loose cargo and will help pay for the Plasma Cutter."
 	},
 	{
-		"title": "Recover the Cartridge",
-		"message": "Board the cargo ship and find the large engine in the engine room. Look for the amber cartridge near its base. With the Plasma Cutter purchased and two units of backpack space free, aim at the cartridge and hold E to cut it free. The Recycler won’t sell this part."
+		"title": "Plasma Cutter: Recover the Cartridge",
+		"message": "Buy the Plasma Cutter, then find the large engine in the engine room. Aim at the amber cartridge near its base and hold E to cut it free. Leave two units of backpack space for it. The Recycler won't sell this part."
 	},
 	{
-		"title": "Repair Your Ship",
-		"message": "Return to your own ship, go to the cockpit, and hold E at the control console to install the cartridge. Once your ship is repaired, you can keep exploring or return to the main menu. You can reopen this guide from the pause menu."
+		"title": "Bring It Back to the Cockpit",
+		"message": "Return to your ship and hold E at the cockpit console to install the cartridge before the clock reaches zero. Backpack, Mobility, Flashlight, and Price Visor upgrades are optional. Press F to toggle the flashlight after buying it. Press Esc to pause the clock or reopen this guide."
 	}
 ]
 

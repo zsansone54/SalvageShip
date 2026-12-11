@@ -19,13 +19,19 @@ signal mouse_sensitivity_changed(new_sensitivity: float)
 
 func _ready() -> void:
 	game_data = GameData.data()
+	reset_run()
 
+
+func reset_run() -> void:
 	credits = game_data["initial_values"]["starting_credits"]
 	inventory_capacity = game_data["initial_values"]["starting_capacity"]
 	inventory_used = 0
+	inventory.clear()
+	upgrade_levels.resize(game_data["upgrades"].size())
+	upgrade_levels.fill(0)
 
-	for upgrade in game_data["upgrades"]:
-		upgrade_levels.append(0)
+	credits_changed.emit(credits)
+	inventory_changed.emit(inventory_used, inventory_capacity)
 
 
 func get_salvage_data(salvage_id: int) -> Dictionary:

@@ -82,3 +82,13 @@ func _on_recycle_all_pressed() -> void:
 		station_animation.play("recycle_once")
 
 	populate_inventory_list()
+	
+func _play_station_sfx() -> void:
+	var node: Node = station_animation
+	while node != null:
+		var sfx := node.get_node_or_null("CycleSFX") as AudioStreamPlayer3D
+		if sfx != null:
+			sfx.stop()
+			sfx.play()
+			return
+		node = node.get_parent()

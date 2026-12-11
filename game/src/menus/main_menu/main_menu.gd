@@ -15,9 +15,9 @@ func _ready() -> void:
 
 
 func _on_start_button_pressed() -> void:
+	GameManager.reset_run()
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://src/game/game.tscn")
-
 
 func _on_options_button_pressed() -> void:
 	settings_menu.open_menu()

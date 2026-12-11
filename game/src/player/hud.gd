@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+const STORM_CLOCK = preload("res://src/game/storm_clock.gd")
+
+var storm_clock = STORM_CLOCK.new()
 
 @onready var interaction_label = $InteractionUI/InteractionLabel
 @onready var dismantle_progress_bar = $InteractionUI/DismantleProgress
@@ -14,6 +17,9 @@ extends CanvasLayer
 @onready var win_menu = $WinMenu
 
 func _ready() -> void:
+	add_child(storm_clock)
+	storm_clock.setup($TopHud)
+	storm_clock.expired.connect(hideui)
 	pause_menu.tutorial_requested.connect(_open_tutorial_from_pause)
 	tutorial_popup.closed.connect(_on_tutorial_closed)
 
@@ -77,8 +83,7 @@ func is_menu_open() -> bool:
 	)
 
 func _open_initial_tutorial() -> void:
-	if tutorial_popup.should_open_automatically():
-		tutorial_popup.open(false)
+	tutorial_popup.open(false)
 
 
 func _open_tutorial_from_pause() -> void:
@@ -89,7 +94,13 @@ func _open_tutorial_from_pause() -> void:
 func _on_tutorial_closed(return_to_pause_menu: bool) -> void:
 	if return_to_pause_menu:
 		pause_menu.reopen_after_tutorial()
+	else:
+		storm_clock.start()
 
 func open_win_menu() -> void:
+	if storm_clock.lost:
+		return
+
+	storm_clock.stop_for_win()
 	hideui()
 	win_menu.open_menu()
