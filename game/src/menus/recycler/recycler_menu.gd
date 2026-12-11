@@ -80,6 +80,7 @@ func _on_recycle_all_pressed() -> void:
 	if is_instance_valid(station_animation):
 		station_animation.stop()
 		station_animation.play("recycle_once")
+		_play_station_sfx()
 
 	populate_inventory_list()
 	

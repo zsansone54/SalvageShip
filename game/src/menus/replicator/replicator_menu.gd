@@ -112,6 +112,7 @@ func _on_purchase_button_pressed(upgrade_id: int) -> void:
 	if is_instance_valid(station_animation):
 		station_animation.stop()
 		station_animation.play("replicate")
+		_play_station_sfx()
 
 
 func _on_credits_changed(_current_credits: int) -> void:
