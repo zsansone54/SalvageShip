@@ -31,7 +31,7 @@ grow_vertical = 2
 script = ExtResource("2_d2mbv")
 
 [node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=573534908]
-custom_minimum_size = Vector2(600, 500)
+custom_minimum_size = Vector2(660, 500)
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel" unique_id=1892012113]
@@ -53,17 +53,22 @@ horizontal_alignment = 1
 [node name="CreditsLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1101044449]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Credits: 50"
+text = "Credits: 0"
 
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=629745144]
 layout_mode = 2
 
-[node name="UpgradePurchaseList" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1889050482]
-layout_mode = 2
-
-[node name="Spacer" type="Control" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=2018716102]
+[node name="UpgradeScroll" type="ScrollContainer" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
 size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="UpgradePurchaseList" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradeScroll" unique_id=1889050482]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
 
 [node name="CloseButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1762196614]
 custom_minimum_size = Vector2(200, 70)

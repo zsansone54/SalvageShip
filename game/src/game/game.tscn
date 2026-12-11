@@ -236,70 +236,70 @@ shape = SubResource("BoxShape3D_nras4")
 [node name="PlayerShip" parent="." unique_id=1671822920 instance=ExtResource("9_6kr85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006720662, -0.5808008, 16.18129)
 
-[node name="PilotControlDeskBase" parent="PlayerShip" index="7" unique_id=1198703747]
+[node name="PilotControlDeskBase" parent="PlayerShip" index="7" unique_id=383338635]
 visible = false
 
-[node name="PilotControlSurface" parent="PlayerShip" index="8" unique_id=392861871]
+[node name="PilotControlSurface" parent="PlayerShip" index="8" unique_id=196801938]
 visible = false
 
-[node name="PilotDisplayPort" parent="PlayerShip" index="9" unique_id=759366858]
+[node name="PilotDisplayPort" parent="PlayerShip" index="9" unique_id=2134891593]
 visible = false
 
-[node name="PilotDisplayCenter" parent="PlayerShip" index="10" unique_id=301054612]
+[node name="PilotDisplayCenter" parent="PlayerShip" index="10" unique_id=1854402945]
 visible = false
 
-[node name="PilotDisplayStarboard" parent="PlayerShip" index="11" unique_id=827074426]
+[node name="PilotDisplayStarboard" parent="PlayerShip" index="11" unique_id=1843715888]
 visible = false
 
-[node name="PilotControl_0_0" parent="PlayerShip" index="12" unique_id=594429822]
+[node name="PilotControl_0_0" parent="PlayerShip" index="12" unique_id=270443966]
 visible = false
 
-[node name="PilotControl_0_1" parent="PlayerShip" index="13" unique_id=629656798]
+[node name="PilotControl_0_1" parent="PlayerShip" index="13" unique_id=1882185189]
 visible = false
 
-[node name="PilotControl_0_2" parent="PlayerShip" index="14" unique_id=869775527]
+[node name="PilotControl_0_2" parent="PlayerShip" index="14" unique_id=1033911380]
 visible = false
 
-[node name="PilotControl_0_3" parent="PlayerShip" index="15" unique_id=466777890]
+[node name="PilotControl_0_3" parent="PlayerShip" index="15" unique_id=1082815422]
 visible = false
 
-[node name="PilotControl_0_4" parent="PlayerShip" index="16" unique_id=319747388]
+[node name="PilotControl_0_4" parent="PlayerShip" index="16" unique_id=1523012281]
 visible = false
 
-[node name="PilotControl_0_5" parent="PlayerShip" index="17" unique_id=318939793]
+[node name="PilotControl_0_5" parent="PlayerShip" index="17" unique_id=2065323588]
 visible = false
 
-[node name="PilotControl_0_6" parent="PlayerShip" index="18" unique_id=1916478682]
+[node name="PilotControl_0_6" parent="PlayerShip" index="18" unique_id=167565857]
 visible = false
 
-[node name="PilotControl_0_7" parent="PlayerShip" index="19" unique_id=1916688377]
+[node name="PilotControl_0_7" parent="PlayerShip" index="19" unique_id=1110169187]
 visible = false
 
-[node name="PilotControl_1_0" parent="PlayerShip" index="20" unique_id=1673525149]
+[node name="PilotControl_1_0" parent="PlayerShip" index="20" unique_id=1568914353]
 visible = false
 
-[node name="PilotControl_1_1" parent="PlayerShip" index="21" unique_id=1381766906]
+[node name="PilotControl_1_1" parent="PlayerShip" index="21" unique_id=1269046414]
 visible = false
 
-[node name="PilotControl_1_2" parent="PlayerShip" index="22" unique_id=667961592]
+[node name="PilotControl_1_2" parent="PlayerShip" index="22" unique_id=2073351707]
 visible = false
 
-[node name="PilotControl_1_3" parent="PlayerShip" index="23" unique_id=1126543517]
+[node name="PilotControl_1_3" parent="PlayerShip" index="23" unique_id=383680076]
 visible = false
 
-[node name="PilotControl_1_4" parent="PlayerShip" index="24" unique_id=916955565]
+[node name="PilotControl_1_4" parent="PlayerShip" index="24" unique_id=608620453]
 visible = false
 
-[node name="PilotControl_1_5" parent="PlayerShip" index="25" unique_id=1147202459]
+[node name="PilotControl_1_5" parent="PlayerShip" index="25" unique_id=233132346]
 visible = false
 
-[node name="PilotControl_1_6" parent="PlayerShip" index="26" unique_id=1928337731]
+[node name="PilotControl_1_6" parent="PlayerShip" index="26" unique_id=494952541]
 visible = false
 
-[node name="PilotControl_1_7" parent="PlayerShip" index="27" unique_id=472745509]
+[node name="PilotControl_1_7" parent="PlayerShip" index="27" unique_id=1489254964]
 visible = false
 
-[node name="PilotControlStick" parent="PlayerShip" index="28" unique_id=1719889250]
+[node name="PilotControlStick" parent="PlayerShip" index="28" unique_id=268418327]
 visible = false
 
 [node name="ShipWallLight" parent="PlayerShip" unique_id=942365958 instance=ExtResource("9_l5jlt")]
@@ -478,7 +478,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate" unique_id=137550336 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate/Crate/SalvageCrate" parent_id_path=PackedInt32Array(137550336, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate/Crate/SalvageCrate" parent_id_path=PackedInt32Array(137550336, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate" unique_id=928218785]
@@ -493,7 +493,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate4" unique_id=1174553911 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate4/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1174553911, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate4/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1174553911, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate4" unique_id=1454026360]
@@ -508,7 +508,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate5" unique_id=1001361418 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate5/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1001361418, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate5/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1001361418, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate5" unique_id=478111889]
@@ -523,7 +523,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate6" unique_id=2118557093 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate6/Crate/SalvageCrate" parent_id_path=PackedInt32Array(2118557093, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate6/Crate/SalvageCrate" parent_id_path=PackedInt32Array(2118557093, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate6" unique_id=55087513]
@@ -538,7 +538,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate7" unique_id=1323031188 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate7/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1323031188, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate7/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1323031188, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate7" unique_id=452367951]
@@ -553,7 +553,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate2" unique_id=25528452 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate2/Crate/SalvageCrate" parent_id_path=PackedInt32Array(25528452, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate2/Crate/SalvageCrate" parent_id_path=PackedInt32Array(25528452, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate2" unique_id=1626049299]
@@ -568,7 +568,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate3" unique_id=557819000 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate3/Crate/SalvageCrate" parent_id_path=PackedInt32Array(557819000, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate3/Crate/SalvageCrate" parent_id_path=PackedInt32Array(557819000, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate3" unique_id=1956305216]
@@ -583,7 +583,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate8" unique_id=1659813325 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate8/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1659813325, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate8/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1659813325, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate8" unique_id=657142046]
@@ -598,7 +598,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate9" unique_id=603585074 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate9/Crate/SalvageCrate" parent_id_path=PackedInt32Array(603585074, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate9/Crate/SalvageCrate" parent_id_path=PackedInt32Array(603585074, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate9" unique_id=635054753]
@@ -613,7 +613,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate11" unique_id=885203350 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate11/Crate/SalvageCrate" parent_id_path=PackedInt32Array(885203350, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate11/Crate/SalvageCrate" parent_id_path=PackedInt32Array(885203350, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate11" unique_id=1162631963]
@@ -628,7 +628,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate12" unique_id=1320772292 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate12/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1320772292, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate12/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1320772292, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate12" unique_id=1943482895]
@@ -643,7 +643,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate15" unique_id=1054799806 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate15/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1054799806, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate15/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1054799806, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate15" unique_id=1374478397]
@@ -658,7 +658,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate13" unique_id=591900167 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate13/Crate/SalvageCrate" parent_id_path=PackedInt32Array(591900167, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate13/Crate/SalvageCrate" parent_id_path=PackedInt32Array(591900167, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate13" unique_id=447714418]
@@ -673,7 +673,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate14" unique_id=1049749915 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate14/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1049749915, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate14/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1049749915, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate14" unique_id=665071083]
@@ -688,7 +688,7 @@ salvage_id = 3
 
 [node name="Crate" parent="SalvagePickups/CratePickups/Crate10" unique_id=1192606015 instance=ExtResource("11_7r0dx")]
 
-[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate10/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1192606015, 433420137) index="6" unique_id=31586736]
+[node name="ExposedCable_001" parent="SalvagePickups/CratePickups/Crate10/Crate/SalvageCrate" parent_id_path=PackedInt32Array(1192606015, 411684520) index="6" unique_id=791211518]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/CratePickups/Crate10" unique_id=1288913609]
@@ -874,7 +874,7 @@ salvage_id = 6
 [node name="PowerCartridge" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge" unique_id=335742925 instance=ExtResource("14_cvpot")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(335742925, 1524768584) index="1" unique_id=1882366971]
+[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(335742925, 59942552) index="1" unique_id=775115942]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge" unique_id=114901935]
@@ -890,7 +890,7 @@ salvage_id = 6
 [node name="PowerCartridge" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2" unique_id=1003967856 instance=ExtResource("14_cvpot")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1003967856, 1524768584) index="1" unique_id=1882366971]
+[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1003967856, 59942552) index="1" unique_id=775115942]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge2" unique_id=134548005]
@@ -906,7 +906,7 @@ salvage_id = 6
 [node name="PowerCartridge" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge3" unique_id=1372321475 instance=ExtResource("14_cvpot")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge3/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1372321475, 1524768584) index="1" unique_id=1882366971]
+[node name="CELL 04" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge3/PowerCartridge/Power_Cartridge" parent_id_path=PackedInt32Array(1372321475, 59942552) index="1" unique_id=775115942]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/PowerCartridgePickups/PowerCartridge3" unique_id=799483631]
@@ -925,7 +925,7 @@ salvage_id = 7
 [node name="RelayModule" parent="SalvagePickups/RelayModulePickups/RelayModule" unique_id=447956856 instance=ExtResource("15_l5jlt")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(447956856, 602076289) index="5" unique_id=336635894]
+[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(447956856, 922841660) index="5" unique_id=2086858288]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule" unique_id=2009356180]
@@ -941,7 +941,7 @@ salvage_id = 7
 [node name="RelayModule" parent="SalvagePickups/RelayModulePickups/RelayModule2" unique_id=1659499748 instance=ExtResource("15_l5jlt")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule2/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1659499748, 602076289) index="5" unique_id=336635894]
+[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule2/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1659499748, 922841660) index="5" unique_id=2086858288]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule2" unique_id=585443959]
@@ -957,7 +957,7 @@ salvage_id = 7
 [node name="RelayModule" parent="SalvagePickups/RelayModulePickups/RelayModule3" unique_id=1621099972 instance=ExtResource("15_l5jlt")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule3/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1621099972, 602076289) index="5" unique_id=336635894]
+[node name="RELAY 7" parent="SalvagePickups/RelayModulePickups/RelayModule3/RelayModule/Relay_Module" parent_id_path=PackedInt32Array(1621099972, 922841660) index="5" unique_id=2086858288]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SalvagePickups/RelayModulePickups/RelayModule3" unique_id=1742334588]

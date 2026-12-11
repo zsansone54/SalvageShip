@@ -55,7 +55,7 @@ static func data() -> Dictionary:
 				"display_name": "Hydraulic Pump", # 8
 				"credit_value": 60,
 				"inventory_size": 4,
-				"required_tool": "plasma_cutter"
+				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Pipes", # 9
@@ -147,7 +147,7 @@ static func data() -> Dictionary:
 				"display_name": "Generator", # 24
 				"credit_value": 75,
 				"inventory_size": 5,
-				"required_tool": "plasma_cutter"
+				"required_tool": "angle_grinder"
 			},
 			{
 				"display_name": "Heat Exchanger", # 25
