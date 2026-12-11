@@ -30,6 +30,10 @@ window/stretch/aspect="expand"
 
 import/blender/enabled=false
 
+[gui]
+
+theme/custom="uid://dws0go5v11pro"
+
 [input]
 
 up={

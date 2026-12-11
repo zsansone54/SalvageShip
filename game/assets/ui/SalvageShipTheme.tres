@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://dws0go5v11pro"]
+
+[ext_resource type="FontFile" uid="uid://c3ds1tteedsr6" path="res://assets/kenney_ui/Font/Kenney Future.ttf" id="1_e57y5"]
+
+[resource]
+default_font = ExtResource("1_e57y5")
