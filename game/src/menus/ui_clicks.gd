@@ -16,11 +16,15 @@ func _ready() -> void:
 
 	get_tree().node_added.connect(_on_node_added)
 
+	await get_tree().process_frame
+	for node in get_tree().root.find_children("*", "BaseButton", true, false):
+		_on_node_added(node)
+
 
 func _on_node_added(node: Node) -> void:
 	var button := node as BaseButton
-	if button != null and not button.pressed.is_connected(_play_click):
-		button.pressed.connect(_play_click)
+	if button != null and not button.button_down.is_connected(_play_click):
+		button.button_down.connect(_play_click)
 
 
 func _play_click() -> void:

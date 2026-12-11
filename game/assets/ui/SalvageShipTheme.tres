@@ -39,6 +39,17 @@ texture_margin_right = 40.0
 texture_margin_bottom = 40.0
 modulate_color = Color(0.8756717, 0.97290343, 0.9799933, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brn82"]
+bg_color = Color(0.6509804, 0.13333334, 0.24705882, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2c0k"]
+bg_color = Color(0.77254903, 0.16862746, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oish5"]
+content_margin_top = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.27058825, 0.30980393, 0.3764706, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brn82"]
 texture = ExtResource("2_oish5")
 texture_margin_left = 40.0
@@ -55,4 +66,7 @@ Button/font_sizes/font_size = 30
 Button/styles/hover = SubResource("StyleBoxTexture_hyb78")
 Button/styles/normal = SubResource("StyleBoxTexture_ks1k8")
 Button/styles/pressed = SubResource("StyleBoxTexture_oish5")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_brn82")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_m2c0k")
+HSlider/styles/slider = SubResource("StyleBoxFlat_oish5")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_brn82")

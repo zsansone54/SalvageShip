@@ -46,13 +46,15 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1872363759]
 layout_mode = 2
+theme_override_font_sizes/font_size = 40
 text = "Tutorial"
 horizontal_alignment = 1
 
 [node name="Message" type="Label" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2098421325]
 custom_minimum_size = Vector2(500, 300)
 layout_mode = 2
-text = "adasdu9iohuiasiuhdaishudasdasdasdasdada"
+theme_override_font_sizes/font_size = 20
+text = "Recover an Engine Service Cartridge from the wreck and install it in your cockpit before the storm hits. You have 10 minutes. The clock starts when you close this guide."
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -71,16 +73,19 @@ theme_override_constants/separation = 80
 alignment = 1
 
 [node name="BackButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1339497302]
-custom_minimum_size = Vector2(80, 40)
+custom_minimum_size = Vector2(160, 100)
+custom_maximum_size = Vector2(-1, 100)
 layout_mode = 2
 text = "Back"
 
 [node name="SkipButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=1724223128]
-custom_minimum_size = Vector2(80, 40)
+custom_minimum_size = Vector2(160, 100)
+custom_maximum_size = Vector2(160, 100)
 layout_mode = 2
 text = "Skip"
 
 [node name="NextButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Buttons" unique_id=14279970]
-custom_minimum_size = Vector2(80, 40)
+custom_minimum_size = Vector2(160, 100)
+custom_maximum_size = Vector2(160, 100)
 layout_mode = 2
 text = "Next"
