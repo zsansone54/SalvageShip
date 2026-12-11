@@ -1,5 +1,15 @@
 extends CharacterBody3D
 
+const PICKUP_SFX: AudioStream = preload("res://assets/audio/salvage_pickup.wav")
+const TOOL_SOUNDS := {
+	"power_drill": preload("res://assets/audio/power_drill_loop.wav"),
+	"angle_grinder": preload("res://assets/audio/angle_grinder_loop.wav"),
+	"plasma_cutter": preload("res://assets/audio/plasma_cutter_loop.wav"),
+}
+
+var _pickup_audio: AudioStreamPlayer
+var _tool_audio: AudioStreamPlayer
+
 var input_direction: Vector2
 var speed: float = 8.0
 var hold_target: Node = null
@@ -17,6 +27,10 @@ var hold_progress: float = 0.0
 
 
 func _ready() -> void:
+	_pickup_audio = _make_sfx_player("PickupSFX", -3.0)
+	_pickup_audio.stream = PICKUP_SFX
+	_tool_audio = _make_sfx_player("ToolSFX", -4.0)
+
 	mouse_sensitivity = GameManager.mouse_sensitivity
 	GameManager.mouse_sensitivity_changed.connect(_on_mouse_sensitivity_changed)
 
@@ -27,6 +41,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		_reset_hold()
 		hud.toggle_pause_menu()
 		get_viewport().set_input_as_handled()
 		return
@@ -108,17 +123,21 @@ func _physics_process(delta: float) -> void:
 func _reset_hold() -> void:
 	hold_target = null
 	hold_progress = 0.0
+	_stop_tool_sfx()
 
 
-func _hold_interact(target: Node, delta: float, duration: float, prompt: String) -> bool:
+func _hold_interact(
+	target: Node, delta: float, duration: float, prompt: String, tool_id: String = ""
+) -> bool:
 	if hold_target != target:
+		_reset_hold()
 		hold_target = target
-		hold_progress = 0.0
 
 	if Input.is_action_pressed("interact"):
 		hold_progress += delta
+		_play_tool_sfx(tool_id)
 	else:
-		hold_progress = 0.0
+		_reset_hold()
 
 	var hold_time := maxf(duration, 0.01)
 	var progress_percent := minf(hold_progress / hold_time, 1.0) * 100.0
@@ -174,11 +193,13 @@ func handle_salvage_interaction(target: Node, delta: float) -> void:
 			dismantle_time *= 0.65
 
 	var prompt := _with_visor_info(target, interaction_message)
-	if not _hold_interact(target, delta, dismantle_time, prompt):
+	if not _hold_interact(target, delta, dismantle_time, prompt, tool_id):
 		return
 
 	var was_salvaged: bool = target.call("interact")
 	if was_salvaged:
+		if tool_id.is_empty():
+			_pickup_audio.play()
 		hud.hideui()
 
 
@@ -218,7 +239,7 @@ func handle_barrier_interaction(target: Node, delta: float) -> void:
 	if tool_id == "angle_grinder":
 		prompt = "Hold E to cut grille"
 
-	if not _hold_interact(target, delta, clear_time, prompt):
+	if not _hold_interact(target, delta, clear_time, prompt, tool_id):
 		return
 
 	if target.call("interact"):
@@ -267,3 +288,28 @@ func handle_repair_interaction(target: Node, delta: float) -> void:
 
 func _on_mouse_sensitivity_changed(new_sensitivity: float) -> void:
 	mouse_sensitivity = new_sensitivity
+
+
+func _make_sfx_player(node_name: String, volume: float) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.name = node_name
+	player.bus = &"SFX"
+	player.volume_db = volume
+	add_child(player)
+	return player
+
+
+func _play_tool_sfx(tool_id: String) -> void:
+	var sound := TOOL_SOUNDS.get(tool_id) as AudioStream
+	if sound == null:
+		_stop_tool_sfx()
+		return
+	if _tool_audio.stream != sound:
+		_tool_audio.stream = sound
+	if not _tool_audio.playing:
+		_tool_audio.play()
+
+
+func _stop_tool_sfx() -> void:
+	if is_instance_valid(_tool_audio) and _tool_audio.playing:
+		_tool_audio.stop()

@@ -4,13 +4,11 @@ extends RefCounted
 
 static func data() -> Dictionary:
 	return {
-		"game_version": "0.4",
+		"game_version": "1.0",
 		"initial_values": {
 			"starting_credits": 0,
 			"starting_capacity": 10
 		},
-		# The array index is the salvage_id on each StaticBody3D.
-		# Dismantle times are in seconds before tool-level bonuses.
 		"salvage_items": [
 			{
 				"display_name": "Test Crate", # 0
@@ -238,7 +236,7 @@ static func data() -> Dictionary:
 				"id": "plasma_cutter",
 				"display_name": "Plasma Cutter",
 				"description": "Hold E to recover the Engine Service Cartridge.",
-				"costs": [6350],
+				"costs": [5250],
 				"effect": "plasma_cutter"
 			}
 		]
