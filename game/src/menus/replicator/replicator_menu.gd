@@ -1,24 +1,21 @@
 extends Control
 
-
 @onready var slide_container = $CenterContainer
-@onready var credits_label = \
-	$CenterContainer/Panel/MarginContainer/VBoxContainer/CreditsLabel
-@onready var upgrade_purchase_list = \
-	$CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradePurchaseList
-@onready var close_button = \
-	$CenterContainer/Panel/MarginContainer/VBoxContainer/CloseButton
+@onready var credits_label: Label = $CenterContainer/Panel/MarginContainer/VBoxContainer/CreditsLabel
+@onready var upgrade_purchase_list: VBoxContainer = $CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradeScroll/UpgradePurchaseList
+@onready var close_button: Button = $CenterContainer/Panel/MarginContainer/VBoxContainer/CloseButton
 
 var station_animation: AnimationPlayer
 var is_closing := false
+var level_labels: Array[Label] = []
+var purchase_buttons: Array[Button] = []
 
 
 func _ready() -> void:
 	hide()
-
 	close_button.pressed.connect(close_menu)
 	GameManager.credits_changed.connect(_on_credits_changed)
-	GameManager.upgrade_purchased.connect(_on_upgrade_purchased)
+	_build_upgrade_rows()
 
 
 func open_menu(animation: AnimationPlayer = null) -> void:
@@ -27,14 +24,11 @@ func open_menu(animation: AnimationPlayer = null) -> void:
 
 	station_animation = animation
 	refresh_menu()
-
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-	# Allow the dynamically created upgrade rows to finish laying out.
 	await get_tree().process_frame
-
-	if visible:
+	if visible and not is_closing:
 		slide_container.slide_in()
 
 
@@ -43,7 +37,6 @@ func close_menu() -> void:
 		return
 
 	is_closing = true
-
 	var close_tween: Tween = slide_container.slide_out()
 	await close_tween.finished
 
@@ -52,77 +45,75 @@ func close_menu() -> void:
 	is_closing = false
 
 
-func refresh_menu() -> void:
-	credits_label.text = "Credits: %d" % GameManager.credits
+func _build_upgrade_rows() -> void:
+	var upgrades: Array = GameManager.game_data["upgrades"]
 
-	for child in upgrade_purchase_list.get_children():
-		child.queue_free()
-
-	var upgrades = GameManager.game_data["upgrades"]
-
-	for upgrade_id in upgrades.size():
-		var upgrade_data = upgrades[upgrade_id]
-		var current_level: int = GameManager.upgrade_levels[upgrade_id]
-		var max_level: int = upgrade_data["costs"].size()
-
-		var upgrade_row := VBoxContainer.new()
-		upgrade_purchase_list.add_child(upgrade_row)
+	for upgrade_id in range(upgrades.size()):
+		var upgrade: Dictionary = upgrades[upgrade_id]
+		var row := VBoxContainer.new()
+		upgrade_purchase_list.add_child(row)
 
 		var name_label := Label.new()
+		name_label.text = upgrade["display_name"]
+		name_label.add_theme_font_size_override("font_size", 26)
+		row.add_child(name_label)
+
 		var description_label := Label.new()
-		description_label.text = upgrade_data.get("description", "")
+		description_label.text = upgrade.get("description", "")
 		description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		description_label.modulate = Color(0.8, 0.8, 0.8)
-		upgrade_row.add_child(description_label)
-		name_label.text = upgrade_data["display_name"]
-		name_label.add_theme_font_size_override("font_size", 26)
-		upgrade_row.add_child(name_label)
+		row.add_child(description_label)
 
-		var details_row := HBoxContainer.new()
-		upgrade_row.add_child(details_row)
+		var details := HBoxContainer.new()
+		row.add_child(details)
 
 		var level_label := Label.new()
 		level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var level_text := "Level %d / %d" % [
-			current_level,
-			max_level
-		]
+		details.add_child(level_label)
+		level_labels.append(level_label)
 
-		if upgrade_data.get("effect", "") == "inventory_capacity":
-			level_text += "   (+%d Capacity per level)" % \
-				upgrade_data.get("amount_per_level", 0)
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(160, 44)
+		button.pressed.connect(_on_purchase_button_pressed.bind(upgrade_id))
+		details.add_child(button)
+		purchase_buttons.append(button)
 
-		level_label.text = level_text
-		details_row.add_child(level_label)
+		if upgrade_id < upgrades.size() - 1:
+			row.add_child(HSeparator.new())
 
-		var purchase_button := Button.new()
-		purchase_button.custom_minimum_size = Vector2(180, 45)
-		details_row.add_child(purchase_button)
 
-		if current_level >= max_level:
-			purchase_button.text = "Max Level"
-			purchase_button.disabled = true
+func refresh_menu() -> void:
+	credits_label.text = "Credits: %d" % GameManager.credits
+	var upgrades: Array = GameManager.game_data["upgrades"]
+
+	for upgrade_id in range(upgrades.size()):
+		var costs: Array = upgrades[upgrade_id]["costs"]
+		var level: int = GameManager.upgrade_levels[upgrade_id]
+		var button := purchase_buttons[upgrade_id]
+
+		if costs.size() == 1:
+			level_labels[upgrade_id].text = "Unlocked" if level > 0 else "Not purchased"
 		else:
-			var next_cost: int = upgrade_data["costs"][current_level]
-			purchase_button.text = "%d Credits" % next_cost
-			purchase_button.disabled = GameManager.credits < next_cost
-			purchase_button.pressed.connect(_on_purchase_button_pressed.bind(upgrade_id))
+			level_labels[upgrade_id].text = "Level %d / %d" % [level, costs.size()]
+
+		if level >= costs.size():
+			button.text = "Owned" if costs.size() == 1 else "Max Level"
+			button.disabled = true
+		else:
+			var cost: int = costs[level]
+			button.text = "%d Credits" % cost
+			button.disabled = GameManager.credits < cost
 
 
 func _on_purchase_button_pressed(upgrade_id: int) -> void:
-	if GameManager.try_purchase_upgrade(upgrade_id):
-		if is_instance_valid(station_animation):
-			station_animation.stop()
-			station_animation.play("replicate")
+	if is_closing or not GameManager.try_purchase_upgrade(upgrade_id):
+		return
 
-	refresh_menu()
+	if is_instance_valid(station_animation):
+		station_animation.stop()
+		station_animation.play("replicate")
 
 
 func _on_credits_changed(_current_credits: int) -> void:
-	if visible:
-		refresh_menu()
-
-
-func _on_upgrade_purchased(_upgrade_id: int, _new_level: int) -> void:
 	if visible:
 		refresh_menu()

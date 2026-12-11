@@ -123,19 +123,23 @@ func set_mouse_sensitivity(new_sensitivity: float) -> void:
 	mouse_sensitivity_changed.emit(mouse_sensitivity)
 
 
+func get_upgrade_level(upgrade_name: String) -> int:
+	var upgrades: Array = game_data["upgrades"]
+
+	for index in range(upgrades.size()):
+		if upgrades[index].get("id", "") == upgrade_name:
+			return upgrade_levels[index]
+
+	return 0
+
+
 func has_upgrade(upgrade_name: String) -> bool:
-	var upgrades = game_data["upgrades"]
+	return get_upgrade_level(upgrade_name) > 0
 
-	for upgrade_id in upgrades.size():
-		var upgrade_data = upgrades[upgrade_id]
-
-		if upgrade_data.get("id", "") == upgrade_name:
-			return upgrade_levels[upgrade_id] > 0
-
-	return false
 
 func consume_engine_cartridge() -> bool:
 	var index := inventory.find(ENGINE_CARTRIDGE_ID)
+
 	if index == -1:
 		return false
 

@@ -58,7 +58,7 @@ text = "Credits: 0"
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=629745144]
 layout_mode = 2
 
-[node name="UpgradeScroll" type="ScrollContainer" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="UpgradeScroll" type="ScrollContainer" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1532329907]
 custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
 size_flags_vertical = 3

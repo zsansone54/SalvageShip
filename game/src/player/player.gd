@@ -62,7 +62,8 @@ func _physics_process(delta: float) -> void:
 	input_direction = Input.get_vector("left", "right", "up", "down")
 	var direction = (head.transform.basis * Vector3(input_direction.x, 0, input_direction.y)).normalized()
 
-	var target_velocity = direction * speed
+	var mobility_level := GameManager.get_upgrade_level("movement_speed")
+	var target_velocity = direction * speed * (1.0 + 0.08 * mobility_level)
 	var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
 
 	if is_on_floor():
@@ -113,9 +114,10 @@ func _physics_process(delta: float) -> void:
 func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
 	var interaction_message := "Hold E to dismantle"
 	var tool_id: String = aimed_target.call("get_required_tool")
+	var tool_level := GameManager.get_upgrade_level(tool_id)
 
 	if not tool_id.is_empty():
-		if not GameManager.has_upgrade(tool_id):
+		if tool_level == 0:
 			hold_target = null
 			hold_progress = 0.0
 			hud.showui("Requires %s" % tool_id.capitalize(), 0.0)
@@ -132,7 +134,12 @@ func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
 		hold_target = aimed_target
 		hold_progress = 0.0
 
-	var dismantle_time: float = hold_target.get("dismantle_time")
+	var dismantle_time := maxf(float(hold_target.get("dismantle_time")), 0.01)
+	if tool_id == "power_drill" or tool_id == "angle_grinder":
+		if tool_level == 2:
+			dismantle_time *= 0.8
+		elif tool_level >= 3:
+			dismantle_time *= 0.65
 
 	if Input.is_action_pressed("interact"):
 		hold_progress += delta
@@ -140,7 +147,7 @@ func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
 		hold_progress = 0.0
 
 	var progress_percent := (hold_progress / dismantle_time) * 100.0
-	hud.showui(interaction_message, progress_percent)
+	hud.showui(_with_visor_info(aimed_target, interaction_message), progress_percent)
 
 	if hold_progress < dismantle_time:
 		return
@@ -153,6 +160,25 @@ func handle_salvage_interaction(aimed_target: Node, delta: float) -> void:
 
 	if was_salvaged:
 		hud.hideui()
+
+
+func _with_visor_info(target: Node, prompt: String) -> String:
+	if not GameManager.has_upgrade("price_visor"):
+		return prompt
+
+	var salvage_id := int(target.get("salvage_id"))
+	var item := GameManager.get_salvage_data(salvage_id)
+
+	if item.is_empty():
+		return prompt
+
+	var value_text := "Reserved for repair"
+	if GameManager.can_recycle_salvage(salvage_id):
+		value_text = "%d credits" % int(item["credit_value"])
+
+	return "%s · %s · %d space\n%s" % [
+		item["display_name"], value_text, int(item["inventory_size"]), prompt
+	]
 
 
 func handle_recycler_interaction(aimed_target: Node, delta: float) -> void:
@@ -209,6 +235,7 @@ func handle_replicator_interaction(aimed_target: Node, delta: float) -> void:
 
 func _on_mouse_sensitivity_changed(new_sensitivity: float) -> void:
 	mouse_sensitivity = new_sensitivity
+
 
 func handle_repair_interaction(target: Node, delta: float) -> void:
 	if target.get("repaired"):
