@@ -12,10 +12,13 @@ Most of the salvageable and other assets were prototyped by me and finished and 
 ChatGPT was also used to explain certain concepts and help with learning the way 3D works in godot, debugged, and provided guidance on how to implement certain features I had trouble with.
 
 Crosshair icon
-https://kenney.nl/assets/crosshair-pack -cc0
+https://kenney.nl/assets/crosshair-pack 
 
 Some placeholder textures
-https://kenney.nl/assets/prototype-textures -cc0
+https://kenney.nl/assets/prototype-textures 
 
 Background music
 https://pixabay.com/music/ambient-suspense-sci-fi-underscore-music-loop-300215/
+
+UI assets + font
+https://kenney.nl/assets/ui-pack-sci-fi
