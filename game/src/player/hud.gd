@@ -2,7 +2,10 @@ extends CanvasLayer
 
 const STORM_CLOCK = preload("res://src/game/storm_clock.gd")
 
+const MUSIC_PATH := "res://assets/audio/SalvageShip_BGM.mp3"
+
 var storm_clock = STORM_CLOCK.new()
+var _gameplay_music: AudioStreamPlayer
 
 @onready var interaction_label = $InteractionUI/InteractionLabel
 @onready var dismantle_progress_bar = $InteractionUI/DismantleProgress
@@ -96,6 +99,7 @@ func _on_tutorial_closed(return_to_pause_menu: bool) -> void:
 		pause_menu.reopen_after_tutorial()
 	else:
 		storm_clock.start()
+		_start_gameplay_music()
 
 func open_win_menu() -> void:
 	if storm_clock.lost:
@@ -104,3 +108,21 @@ func open_win_menu() -> void:
 	storm_clock.stop_for_win()
 	hideui()
 	win_menu.open_menu()
+
+
+func _start_gameplay_music() -> void:
+	if is_instance_valid(_gameplay_music) or not ResourceLoader.exists(MUSIC_PATH):
+		return
+	var track := load(MUSIC_PATH) as AudioStreamMP3
+	if track == null:
+		push_warning("Could not load gameplay music: " + MUSIC_PATH)
+		return
+
+	track.loop = true
+	_gameplay_music = AudioStreamPlayer.new()
+	_gameplay_music.name = "GameplayMusic"
+	_gameplay_music.bus = &"Music"
+	_gameplay_music.volume_db = -12.0
+	_gameplay_music.stream = track
+	add_child(_gameplay_music)
+	_gameplay_music.play()
