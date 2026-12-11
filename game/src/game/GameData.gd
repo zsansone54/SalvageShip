@@ -6,7 +6,7 @@ static func data() -> Dictionary:
 	return {
 		"game_version": "0.4",
 		"initial_values": {
-			"starting_credits": 0,
+			"starting_credits": 40000,
 			"starting_capacity": 10
 		},
 		# The array index is the salvage_id on each StaticBody3D.
@@ -145,13 +145,6 @@ static func data() -> Dictionary:
 				"effect": "angle_grinder"
 			},
 			{
-				"id": "plasma_cutter",
-				"display_name": "Plasma Cutter",
-				"description": "Hold E to cut heavy machinery or recover the Engine Service Cartridge.",
-				"costs": [85],
-				"effect": "plasma_cutter"
-			},
-			{
 				"id": "movement_speed",
 				"display_name": "Mobility Upgrade",
 				"description": "Adds 8% of base movement speed per level.",
@@ -164,6 +157,13 @@ static func data() -> Dictionary:
 				"description": "Shows the credit value and backpack space of targeted salvage.",
 				"costs": [35],
 				"effect": "price_visor"
-			}
+			},
+			{
+				"id": "plasma_cutter",
+				"display_name": "Plasma Cutter",
+				"description": "Hold E to cut heavy machinery or recover the Engine Service Cartridge.",
+				"costs": [85],
+				"effect": "plasma_cutter"
+			},
 		]
 	}

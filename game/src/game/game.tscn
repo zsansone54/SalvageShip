@@ -8,10 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://ct0q2f5nipcab" path="res://assets/custom/Replicator.glb" id="7_clwl7"]
 [ext_resource type="PackedScene" uid="uid://ffyl2ve0yqnq" path="res://assets/custom/CargoShip.glb" id="7_jhw8o"]
 [ext_resource type="PackedScene" uid="uid://8ew0gtekx5mc" path="res://assets/custom/engine_core.glb" id="8_4r86i"]
+[ext_resource type="Script" uid="uid://dythnanbg0pr5" path="res://src/game/tool_barrier.gd" id="8_m4sxc"]
+[ext_resource type="PackedScene" uid="uid://b23lm0jxwsrmm" path="res://assets/custom/CrewBarrier.glb" id="9_2v0ue"]
 [ext_resource type="PackedScene" uid="uid://c7fxfjowno02h" path="res://assets/custom/PlayerShip.glb" id="9_6kr85"]
 [ext_resource type="PackedScene" uid="uid://j0v15r5o1q1r" path="res://assets/custom/ShipWallLight.glb" id="9_l5jlt"]
 [ext_resource type="PackedScene" uid="uid://2iu5ukkejo43" path="res://assets/custom/CopperWire.glb" id="10_clwl7"]
 [ext_resource type="PackedScene" uid="uid://beam70os4lfx7" path="res://assets/custom/engine_cut_cartridge.glb" id="10_x1f1g"]
+[ext_resource type="PackedScene" uid="uid://cpi6sxc0ymp8o" path="res://assets/custom/MaintenanceBarrier.glb" id="10_yised"]
 [ext_resource type="PackedScene" uid="uid://vl7c7yoallj8" path="res://assets/custom/Crate.glb" id="11_7r0dx"]
 [ext_resource type="PackedScene" uid="uid://cwa0myiisj03l" path="res://assets/custom/PressureCanister.glb" id="12_htx8b"]
 [ext_resource type="Script" uid="uid://bpauncq5w5kll" path="res://src/game/repair_console.gd" id="13_72t65"]
@@ -56,6 +59,12 @@ size = Vector3(1.0289001, 1.6768646, 0.46777344)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gcfin"]
 size = Vector3(1.040863, 2.4433708, 0.87335205)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0gh6s"]
+size = Vector3(4.35968, 3.4799805, 0.5991211)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0dxpf"]
+size = Vector3(9.9136505, 4.826111, 0.47564697)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n8dwb"]
 size = Vector3(14.149841, 0.27734375, 1.7993164)
@@ -200,6 +209,48 @@ shape = SubResource("BoxShape3D_gcfin")
 
 [node name="CargoShip" parent="." unique_id=1482845142 instance=ExtResource("7_jhw8o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30.609776)
+
+[node name="CrewBarrier" type="StaticBody3D" parent="CargoShip" unique_id=1528867792 groups=["tool_barrier"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.698416, -11.957676)
+script = ExtResource("8_m4sxc")
+
+[node name="CrewBarrier" parent="CargoShip/CrewBarrier" unique_id=256887549 instance=ExtResource("9_2v0ue")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/CrewBarrier" unique_id=912890217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0019836426, 1.7878418, -0.030029297)
+shape = SubResource("BoxShape3D_0gh6s")
+
+[node name="CrewBarrier2" type="StaticBody3D" parent="CargoShip" unique_id=1721497184 groups=["tool_barrier"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.661925, -40.000362)
+script = ExtResource("8_m4sxc")
+
+[node name="CrewBarrier" parent="CargoShip/CrewBarrier2" unique_id=1301855549 instance=ExtResource("9_2v0ue")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/CrewBarrier2" unique_id=993411816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0019836426, 1.7878418, -0.030029297)
+shape = SubResource("BoxShape3D_0gh6s")
+
+[node name="MaintenanceBarrier" type="StaticBody3D" parent="CargoShip" unique_id=1234534300 groups=["tool_barrier"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07225084, -12.145065)
+script = ExtResource("8_m4sxc")
+
+[node name="MaintenanceBarrier" parent="CargoShip/MaintenanceBarrier" unique_id=391108304 instance=ExtResource("10_yised")]
+transform = Transform3D(1.35, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/MaintenanceBarrier" unique_id=189181554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.031341553, 2.3588257, 0.04550171)
+shape = SubResource("BoxShape3D_0dxpf")
+
+[node name="MaintenanceBarrier2" type="StaticBody3D" parent="CargoShip" unique_id=513954598 groups=["tool_barrier"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07225084, -40.313816)
+script = ExtResource("8_m4sxc")
+
+[node name="MaintenanceBarrier" parent="CargoShip/MaintenanceBarrier2" unique_id=1190199691 instance=ExtResource("10_yised")]
+transform = Transform3D(1.65, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.14398062, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/MaintenanceBarrier2" unique_id=385515722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022880554, 1.9130554, 0.04550171)
+shape = SubResource("BoxShape3D_0dxpf")
 
 [node name="Ramp" type="StaticBody3D" parent="CargoShip" unique_id=219438582]
 
