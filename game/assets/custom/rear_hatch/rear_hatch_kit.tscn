@@ -1,22 +1,24 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/rear_hatch/RearHatch.glb" id="1_door"]
-[ext_resource type="PackedScene" path="res://assets/rear_hatch/RearHatchButton.glb" id="2_button"]
-[ext_resource type="AudioStream" path="res://assets/rear_hatch/RearHatch_Hydraulic.wav" id="3_sound"]
-[ext_resource type="Script" path="res://assets/rear_hatch/rear_hatch_kit.gd" id="4_controller"]
-[ext_resource type="Script" path="res://assets/rear_hatch/rear_hatch_button.gd" id="5_interact"]
+[ext_resource type="PackedScene" path="res://assets/custom/rear_hatch/RearHatch.glb" id="1_door"]
+[ext_resource type="PackedScene" path="res://assets/custom/rear_hatch/RearHatchButton.glb" id="2_button"]
+[ext_resource type="AudioStream" path="res://assets/custom/rear_hatch/RearHatch_Hydraulic.wav" id="3_sound"]
+[ext_resource type="Script" path="res://assets/custom/rear_hatch/rear_hatch_kit.gd" id="4_controller"]
+[ext_resource type="Script" path="res://assets/custom/rear_hatch/rear_hatch_button.gd" id="5_interact"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
-size = Vector3(3.186, 3.29, 0.21)
+[sub_resource type="ConcavePolygonShape3D" id="BoxShape3D_door"]
+backface_collision = true
+data = PackedVector3Array(-1.593000, 0.970000, -6.950599, 1.593000, 0.970000, -6.950599, 1.593000, 2.529000, -7.810000, -1.593000, 0.970000, -6.950599, 1.593000, 2.529000, -7.810000, -1.593000, 2.529000, -7.810000, -1.593000, 2.529000, -7.810000, 1.593000, 2.529000, -7.810000, 1.593000, 4.280000, -7.501808, -1.593000, 2.529000, -7.810000, 1.593000, 4.280000, -7.501808, -1.593000, 4.280000, -7.501808)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_button"]
 size = Vector3(0.32, 0.4, 0.20)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sensor"]
-size = Vector3(3.19, 3.34, 1.45)
+size = Vector3(3.19, 3.34, 1.76)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_pocket"]
-size = Vector3(1.68, 3.38, 0.12)
+[sub_resource type="ConcavePolygonShape3D" id="BoxShape3D_pocket"]
+backface_collision = true
+data = PackedVector3Array(-0.840000, 0.960000, -6.750086, 0.840000, 0.960000, -6.750086, 0.840000, 2.529000, -7.615000, -0.840000, 0.960000, -6.750086, 0.840000, 2.529000, -7.615000, -0.840000, 2.529000, -7.615000, -0.840000, 2.529000, -7.615000, 0.840000, 2.529000, -7.615000, 0.840000, 4.360000, -7.292728, -0.840000, 2.529000, -7.615000, 0.840000, 4.360000, -7.292728, -0.840000, 4.360000, -7.292728)
 
 [node name="RearHatchKit" type="Node3D"]
 script = ExtResource("4_controller")
@@ -26,17 +28,16 @@ script = ExtResource("4_controller")
 [node name="ClosedBlocker" type="StaticBody3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ClosedBlocker"]
-position = Vector3(0, 2.615, -6.85)
 shape = SubResource("BoxShape3D_door")
 
 [node name="DoorPocketCovers" type="StaticBody3D" parent="."]
 
 [node name="PortPocket" type="CollisionShape3D" parent="DoorPocketCovers"]
-position = Vector3(-2.41, 2.65, -6.71)
+position = Vector3(-2.41, 0, 0)
 shape = SubResource("BoxShape3D_pocket")
 
 [node name="StarboardPocket" type="CollisionShape3D" parent="DoorPocketCovers"]
-position = Vector3(2.41, 2.65, -6.71)
+position = Vector3(2.41, 0, 0)
 shape = SubResource("BoxShape3D_pocket")
 
 [node name="DoorwaySensor" type="Area3D" parent="."]
@@ -44,11 +45,11 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorwaySensor"]
-position = Vector3(0, 2.64, -6.85)
+position = Vector3(0, 2.64, -7.36)
 shape = SubResource("BoxShape3D_sensor")
 
 [node name="HydraulicSFX" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(0, 3.96, -6.85)
+position = Vector3(0, 3.96, -7.52)
 stream = ExtResource("3_sound")
 volume_db = -3.0
 max_distance = 12.0
@@ -65,8 +66,8 @@ position = Vector3(0, 0, -0.085)
 shape = SubResource("BoxShape3D_button")
 
 [node name="InsideButton" type="StaticBody3D" parent="." groups=["ship_door_button"]]
-position = Vector3(-1.91, 2.44, -6.53)
-rotation = Vector3(0, 3.14159265359, 0)
+position = Vector3(-1.91, 2.44, -7.515)
+rotation = Vector3(0.503, 3.14159265359, 0)
 script = ExtResource("5_interact")
 
 [node name="RearHatchButton" parent="InsideButton" instance=ExtResource("2_button")]
