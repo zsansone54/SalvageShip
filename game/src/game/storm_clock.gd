@@ -2,7 +2,7 @@ extends Node
 
 signal expired
 
-const STORM_SECONDS := 420
+const STORM_SECONDS := 600
 const MAIN_MENU := "res://src/menus/main_menu/MainMenu.tscn"
 
 var lost := false
