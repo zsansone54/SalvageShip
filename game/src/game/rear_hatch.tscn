@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c6c424qat354k" path="res://assets/custom/RearHatch.glb" id="1_door"]
 [ext_resource type="PackedScene" uid="uid://bue8cc7q8mkne" path="res://assets/custom/RearHatchButton.glb" id="2_button"]
 [ext_resource type="AudioStream" uid="uid://lp6d7aog6xl8" path="res://assets/audio/RearHatch_Hydraulic.wav" id="3_sound"]
-[ext_resource type="Script" uid="uid://saatdr5svcan" path="res://assets/custom/rear_hatch/rear_hatch_kit.gd" id="4_controller"]
-[ext_resource type="Script" uid="uid://bln4a5crbkhit" path="res://assets/custom/rear_hatch/rear_hatch_button.gd" id="5_interact"]
+[ext_resource type="Script" uid="uid://saatdr5svcan" path="res://src/game/rear_hatch.gd" id="4_controller"]
+[ext_resource type="Script" uid="uid://bln4a5crbkhit" path="res://src/game/rear_hatch_button.gd" id="5_interact"]
 
 [sub_resource type="ConcavePolygonShape3D" id="BoxShape3D_door"]
 data = PackedVector3Array(-1.593, 0.97, -6.950599, 1.593, 0.97, -6.950599, 1.593, 2.529, -7.81, -1.593, 0.97, -6.950599, 1.593, 2.529, -7.81, -1.593, 2.529, -7.81, -1.593, 2.529, -7.81, 1.593, 2.529, -7.81, 1.593, 4.28, -7.501808, -1.593, 2.529, -7.81, 1.593, 4.28, -7.501808, -1.593, 4.28, -7.501808)

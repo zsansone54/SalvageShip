@@ -26,7 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://djbj8p2v858lb" path="res://assets/custom/PowerCartridge.glb" id="14_cvpot"]
 [ext_resource type="PackedScene" uid="uid://dwsitmi70ool5" path="res://assets/custom/RelayModule.glb" id="15_l5jlt"]
 [ext_resource type="PackedScene" uid="uid://c3am587n7gh7g" path="res://assets/custom/HydraulicPump.glb" id="16_cwxnf"]
-[ext_resource type="PackedScene" uid="uid://64f6wpb6mqp2" path="res://assets/custom/rear_hatch/rear_hatch_kit.tscn" id="17_hatch_kit"]
+[ext_resource type="PackedScene" uid="uid://64f6wpb6mqp2" path="res://src/game/rear_hatch.tscn" id="17_hatch_kit"]
 [ext_resource type="PackedScene" uid="uid://cyqvy5xax65ie" path="res://assets/custom/level.glb" id="18_l5jlt"]
 [ext_resource type="PackedScene" uid="uid://p038jqef5b85" path="res://assets/custom/Locker.glb" id="21_xowm4"]
 [ext_resource type="PackedScene" uid="uid://kgondqhonjgh" path="res://assets/custom/PipeRun.glb" id="23_7liwe"]
