@@ -1,6 +1,7 @@
 extends Node
 
 const ENGINE_CARTRIDGE_ID := 10
+const DISPLAY_SETTINGS_PATH := "user://display_settings.cfg"
 
 var game_data: Dictionary
 var credits: int
@@ -10,6 +11,7 @@ var inventory: Array[int] = []
 var upgrade_levels: Array[int] = []
 
 var mouse_sensitivity: float = 0.005
+var fullscreen_enabled := false
 
 signal inventory_changed(used: int, capacity: int)
 signal credits_changed(current_credits: int)
@@ -20,6 +22,7 @@ signal mouse_sensitivity_changed(new_sensitivity: float)
 func _ready() -> void:
 	game_data = GameData.data()
 	reset_run()
+	_load_display_settings()
 
 
 func reset_run() -> void:
@@ -127,6 +130,35 @@ func try_purchase_upgrade(upgrade_id: int) -> bool:
 func set_mouse_sensitivity(new_sensitivity: float) -> void:
 	mouse_sensitivity = clampf(new_sensitivity, 0.001, 0.020)
 	mouse_sensitivity_changed.emit(mouse_sensitivity)
+
+
+func set_fullscreen(enabled: bool) -> void:
+	fullscreen_enabled = enabled
+	_apply_display_settings()
+
+	var preferences := ConfigFile.new()
+	preferences.set_value("display", "fullscreen", fullscreen_enabled)
+
+	if preferences.save(DISPLAY_SETTINGS_PATH) != OK:
+		push_warning("Could not save display settings.")
+
+
+func _load_display_settings() -> void:
+	var preferences := ConfigFile.new()
+
+	if preferences.load(DISPLAY_SETTINGS_PATH) == OK:
+		fullscreen_enabled = bool(
+			preferences.get_value("display", "fullscreen", false)
+		)
+
+	_apply_display_settings()
+
+
+func _apply_display_settings() -> void:
+	if fullscreen_enabled:
+		get_window().mode = Window.MODE_FULLSCREEN
+	else:
+		get_window().mode = Window.MODE_WINDOWED
 
 
 func get_upgrade_level(upgrade_name: String) -> int:

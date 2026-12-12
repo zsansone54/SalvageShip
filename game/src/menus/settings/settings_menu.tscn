@@ -4,6 +4,18 @@
 [ext_resource type="Script" uid="uid://cmt6do3qhm6a0" path="res://src/menus/slide_panel.gd" id="2_wljha"]
 [ext_resource type="StyleBox" uid="uid://xxbgfc74be4f" path="res://assets/ui/loss_panel.tres" id="3_wljha"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s7ls6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yysnm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j8j3y"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4c2on"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h6yes"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18i5s"]
+
 [node name="SettingsMenu" type="Control" unique_id=424313563]
 process_mode = 3
 layout_mode = 3
@@ -95,6 +107,17 @@ text = "Sound Effects: 100%"
 [node name="SoundEffectsSlider" type="HSlider" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1468524374]
 layout_mode = 2
 value = 100.0
+
+[node name="CheckBox" type="CheckBox" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1918345706]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_s7ls6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yysnm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j8j3y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_4c2on")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_h6yes")
+theme_override_styles/focus = SubResource("StyleBoxTexture_18i5s")
+text = "FullScreen"
 
 [node name="Spacer" type="Control" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=700060065]
 layout_mode = 2

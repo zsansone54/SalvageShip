@@ -79,6 +79,21 @@ size = Vector3(5.4553223, 14.382935, 3.5038452)
 [sub_resource type="BoxShape3D" id="BoxShape3D_nras4"]
 size = Vector3(1.866272, 1.3908691, 0.76416016)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_sucp4"]
+size = Vector3(4.9957886, 9.197388, 8.647034)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qwff5"]
+size = Vector3(16.288284, 10.915955, 1.7055664)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0xt6"]
+size = Vector3(53.069824, 9.546326, 1.7197266)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_go44x"]
+size = Vector3(18.69616, 9.468628, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wvl7f"]
+size = Vector3(15.980682, 5.9833984, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_vmrl6"]
 size = Vector3(3.2529297, 1.6505127, 1)
 
@@ -305,6 +320,96 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5087278, 1.4451675)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Engine/EngineAssembly/engine_core/CutCartrdige" unique_id=307113818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0965271, 1.6484008, 1.6056366)
 shape = SubResource("BoxShape3D_nras4")
+
+[node name="Wall" type="StaticBody3D" parent="CargoShip" unique_id=51673751]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall" unique_id=1466628036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.33371, 4.098694, 16.165676)
+shape = SubResource("BoxShape3D_sucp4")
+
+[node name="Wall4" type="StaticBody3D" parent="CargoShip" unique_id=1602681104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.78576, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall4" unique_id=419191273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.33371, 4.098694, 16.165676)
+shape = SubResource("BoxShape3D_sucp4")
+
+[node name="Wall2" type="StaticBody3D" parent="CargoShip" unique_id=1945204452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.893915, 0, 11.004471)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall2" unique_id=792566836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9605408, 4.9579773, 1.3647003)
+shape = SubResource("BoxShape3D_qwff5")
+
+[node name="Wall6" type="StaticBody3D" parent="CargoShip" unique_id=1612919828]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.595778, 0, 4.089319)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall6" unique_id=1683857876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.886475, 4.273163, -0.16251373)
+shape = SubResource("BoxShape3D_v0xt6")
+
+[node name="Wall10" type="StaticBody3D" parent="CargoShip" unique_id=893966780]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.434095, 0, 4.089319)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall10" unique_id=616898659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.886475, 4.273163, -0.16251373)
+shape = SubResource("BoxShape3D_v0xt6")
+
+[node name="Wall7" type="StaticBody3D" parent="CargoShip" unique_id=856103055]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.595778, 0, -55.647793)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall7" unique_id=401133125]
+transform = Transform3D(0.9939908, 0, 0.10946431, 0, 1, 0, -0.10946431, 0, 0.9939908, -5.8780518, 4.234314, -0.8975506)
+shape = SubResource("BoxShape3D_go44x")
+
+[node name="Wall11" type="StaticBody3D" parent="CargoShip" unique_id=1787090762]
+transform = Transform3D(-0.2142937, 0, -0.97676927, 0, 1, 0, 0.97676927, 0, -0.2142937, -26.971142, 0, -44.26959)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall11" unique_id=1718177016]
+transform = Transform3D(0.9939908, 0, 0.10946431, 0, 1, 0, -0.10946431, 0, 0.9939908, -5.8780518, 4.234314, -0.8975506)
+shape = SubResource("BoxShape3D_go44x")
+
+[node name="Wall8" type="StaticBody3D" parent="CargoShip" unique_id=1936988309]
+transform = Transform3D(-0.043851554, 0, 0.9990381, 0, 1, 0, -0.9990381, 0, -0.043851554, 23.227999, 0, -73.30043)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall8" unique_id=438783250]
+transform = Transform3D(0.9939908, 0, 0.10946431, 0, 1, 0, -0.10946431, 0, 0.9939908, -5.8780518, 4.234314, -0.8975506)
+shape = SubResource("BoxShape3D_go44x")
+
+[node name="Wall12" type="StaticBody3D" parent="CargoShip" unique_id=424983872]
+transform = Transform3D(0.25572753, 0, 0.96674895, 0, 1, 0, -0.96674895, 0, 0.25572753, -20.576841, 0, -70.57127)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall12" unique_id=442231574]
+transform = Transform3D(0.9939908, 0, 0.10946431, 0, 1, 0, -0.10946431, 0, 0.9939908, -5.8780518, 4.234314, -0.8975506)
+shape = SubResource("BoxShape3D_go44x")
+
+[node name="Wall5" type="StaticBody3D" parent="CargoShip" unique_id=265206113]
+transform = Transform3D(0.80962116, 0, -0.5869528, 0, 1, 0, 0.5869528, 0, 0.80962116, 12.893915, 0, -81.8215)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall5" unique_id=644596148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0647163, 4.9579773, 1.3647156)
+shape = SubResource("BoxShape3D_qwff5")
+
+[node name="Wall13" type="StaticBody3D" parent="CargoShip" unique_id=2012837026]
+transform = Transform3D(0.9998722, 0, 0.01598376, 0, 1, 0, -0.01598376, 0, 0.9998722, -14.301113, 0, -81.8215)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall13" unique_id=104222106]
+transform = Transform3D(0.848849, 0, 0.5286507, 0, 1, 0, -0.5286507, 0, 0.848849, -0.84074783, 4.9579773, 4.1974792)
+shape = SubResource("BoxShape3D_qwff5")
+
+[node name="Wall9" type="StaticBody3D" parent="CargoShip" unique_id=343275891]
+transform = Transform3D(0.80962116, 0, -0.5869528, 0, 1, 0, 0.5869528, 0, 0.80962116, -0.33906078, 0, -81.8215)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall9" unique_id=1365581170]
+transform = Transform3D(0.8173709, 0, 0.5761118, 0, 1, 0, -0.5761118, 0, 0.8173709, -0.25726318, 2.4916992, -0.83984375)
+shape = SubResource("BoxShape3D_wvl7f")
+
+[node name="Wall3" type="StaticBody3D" parent="CargoShip" unique_id=1285440629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.562237, 0, 11.004471)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoShip/Wall3" unique_id=412702046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9605408, 4.9579773, 1.3647003)
+shape = SubResource("BoxShape3D_qwff5")
 
 [node name="PlayerShip" parent="." unique_id=1671822920 instance=ExtResource("9_6kr85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006720662, -0.5808008, 16.18129)
