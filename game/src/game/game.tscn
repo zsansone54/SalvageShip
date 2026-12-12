@@ -167,7 +167,7 @@ environment = SubResource("Environment_lbhrr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06256437, 1.0109024, 11.6624565)
 
 [node name="Recycler" type="StaticBody3D" parent="." unique_id=721818163 groups=["recycler"]]
-transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -3.4640372, 0.015509009, 11.136932)
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -3.4640372, 0.015509009, 11.242112)
 script = ExtResource("4_vhj4k")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Recycler" unique_id=300611831]

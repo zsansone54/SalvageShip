@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dlwidvrkuxf6v" path="res://src/menus/recycler/recycler_menu.gd" id="1_ltosr"]
 [ext_resource type="Script" uid="uid://cmt6do3qhm6a0" path="res://src/menus/slide_panel.gd" id="2_r21ga"]
+[ext_resource type="StyleBox" uid="uid://1fnmo1738o6h" path="res://assets/ui/machine.tres" id="3_60xaj"]
 
 [node name="RecyclerMenu" type="Control" unique_id=587058442]
 layout_mode = 3
@@ -33,6 +34,7 @@ script = ExtResource("2_r21ga")
 [node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=573534908]
 custom_minimum_size = Vector2(600, 500)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_60xaj")
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel" unique_id=1892012113]
 layout_mode = 2
@@ -43,9 +45,18 @@ theme_override_constants/margin_bottom = 30
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer" unique_id=1322064606]
 layout_mode = 2
+theme_override_constants/separation = 10
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1882518106]
+[node name="Panel" type="Panel" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=171609123]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBoxContainer/Panel" unique_id=1882518106]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 619.0
+offset_bottom = 49.0
 theme_override_font_sizes/font_size = 40
 text = "Recycler"
 horizontal_alignment = 1
@@ -58,6 +69,7 @@ layout_mode = 2
 
 [node name="TotalValueLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1680598174]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.09411765, 0.14509805, 0.21568628, 1)
 theme_override_font_sizes/font_size = 25
 text = "Total Value: 0 Credits"
 horizontal_alignment = 1
@@ -72,13 +84,15 @@ theme_override_constants/separation = 100
 alignment = 1
 
 [node name="RecycleAllButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer/ButtonRow" unique_id=512818262]
-custom_minimum_size = Vector2(200, 70)
+custom_minimum_size = Vector2(280, 70)
+custom_maximum_size = Vector2(280, -1)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Recycle All"
+text = "Recycle"
 
 [node name="CloseButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer/ButtonRow" unique_id=1762196614]
-custom_minimum_size = Vector2(200, 70)
+custom_minimum_size = Vector2(280, 70)
+custom_maximum_size = Vector2(280, -1)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Close"

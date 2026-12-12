@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://1fnmo1738o6h"]
+
+[ext_resource type="Texture2D" uid="uid://fc2dd6mhhswc" path="res://assets/kenney_ui/PNG/Blue/Double/button_square_header_small_square.png" id="1_vb1lk"]
+
+[resource]
+texture = ExtResource("1_vb1lk")
+texture_margin_left = 40.0
+texture_margin_top = 40.0
+texture_margin_right = 40.0
+texture_margin_bottom = 40.0

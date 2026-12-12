@@ -19,7 +19,7 @@ const PAGES: Array[Dictionary] = [
 	$Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer
 
 @onready var title_label: Label = \
-	content_container.get_node("Title")
+	$Dimmer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Panel/Title
 
 @onready var message_label: Label = \
 	content_container.get_node("Message")

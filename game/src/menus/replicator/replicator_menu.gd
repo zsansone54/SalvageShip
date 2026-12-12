@@ -1,8 +1,11 @@
 extends Control
 
+const TEXT_DARK := Color("#182537")
+const TEXT_MUTED := Color("#354457")
+
 @onready var slide_container = $CenterContainer
 @onready var credits_label: Label = $CenterContainer/Panel/MarginContainer/VBoxContainer/CreditsLabel
-@onready var upgrade_purchase_list: VBoxContainer = $CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradeScroll/UpgradePurchaseList
+@onready var upgrade_purchase_list: VBoxContainer = $CenterContainer/Panel/MarginContainer/VBoxContainer/UpgradeScroll/MarginContainer/UpgradePurchaseList
 @onready var close_button: Button = $CenterContainer/Panel/MarginContainer/VBoxContainer/CloseButton
 
 var station_animation: AnimationPlayer
@@ -48,38 +51,85 @@ func close_menu() -> void:
 func _build_upgrade_rows() -> void:
 	var upgrades: Array = GameManager.game_data["upgrades"]
 
+	# These styles are only for the purchase buttons, not Close.
+	var normal_style := _make_purchase_style(Color("#C1DDE8"), Color("#668794"))
+	var hover_style := _make_purchase_style(Color("#A5D9EC"), Color("#307E9D"))
+	var pressed_style := _make_purchase_style(Color("#89B9CD"), Color("#30677D"))
+	var disabled_style := _make_purchase_style(Color("#B8C0CC"), Color("#8994A4"))
+	var focus_style := _make_purchase_style(Color.TRANSPARENT, Color("#187A9D"))
+	focus_style.draw_center = false
+
 	for upgrade_id in range(upgrades.size()):
 		var upgrade: Dictionary = upgrades[upgrade_id]
+
 		var row := VBoxContainer.new()
+		row.add_theme_constant_override("separation", 5)
 		upgrade_purchase_list.add_child(row)
 
 		var name_label := Label.new()
 		name_label.text = upgrade["display_name"]
-		name_label.add_theme_font_size_override("font_size", 26)
+		name_label.add_theme_color_override("font_color", TEXT_DARK)
+		name_label.add_theme_font_size_override("font_size", 22)
 		row.add_child(name_label)
 
 		var description_label := Label.new()
 		description_label.text = upgrade.get("description", "")
 		description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		description_label.modulate = Color(0.8, 0.8, 0.8)
+		description_label.add_theme_color_override("font_color", TEXT_MUTED)
+		description_label.add_theme_font_size_override("font_size", 16)
 		row.add_child(description_label)
 
 		var details := HBoxContainer.new()
+		details.add_theme_constant_override("separation", 12)
 		row.add_child(details)
 
 		var level_label := Label.new()
 		level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		level_label.add_theme_color_override("font_color", TEXT_MUTED)
+		level_label.add_theme_font_size_override("font_size", 16)
 		details.add_child(level_label)
 		level_labels.append(level_label)
 
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(160, 44)
+		button.custom_minimum_size = Vector2(195, 44)
+		button.add_theme_font_size_override("font_size", 18)
+
+		for color_name in [
+			"font_color",
+			"font_hover_color",
+			"font_pressed_color",
+			"font_hover_pressed_color",
+			"font_focus_color",
+		]:
+			button.add_theme_color_override(color_name, TEXT_DARK)
+		button.add_theme_color_override("font_disabled_color", TEXT_MUTED)
+
+		button.add_theme_stylebox_override("normal", normal_style)
+		button.add_theme_stylebox_override("hover", hover_style)
+		button.add_theme_stylebox_override("pressed", pressed_style)
+		button.add_theme_stylebox_override("hover_pressed", pressed_style)
+		button.add_theme_stylebox_override("disabled", disabled_style)
+		button.add_theme_stylebox_override("focus", focus_style)
+
 		button.pressed.connect(_on_purchase_button_pressed.bind(upgrade_id))
 		details.add_child(button)
 		purchase_buttons.append(button)
 
 		if upgrade_id < upgrades.size() - 1:
 			row.add_child(HSeparator.new())
+
+
+func _make_purchase_style(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
+	return style
 
 
 func refresh_menu() -> void:
@@ -118,6 +168,7 @@ func _on_purchase_button_pressed(upgrade_id: int) -> void:
 func _on_credits_changed(_current_credits: int) -> void:
 	if visible:
 		refresh_menu()
+
 
 func _play_station_sfx() -> void:
 	var node: Node = station_animation

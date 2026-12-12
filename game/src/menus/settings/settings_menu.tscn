@@ -2,14 +2,7 @@
 
 [ext_resource type="Script" uid="uid://doyf2emefkhnv" path="res://src/menus/settings/settings_menu.gd" id="1_kajn4"]
 [ext_resource type="Script" uid="uid://cmt6do3qhm6a0" path="res://src/menus/slide_panel.gd" id="2_wljha"]
-[ext_resource type="Texture2D" uid="uid://b7oiqkgletfks" path="res://assets/kenney_ui/PNG/Red/Double/button_square_header_small_square.png" id="3_wljha"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kajn4"]
-texture = ExtResource("3_wljha")
-texture_margin_left = 40.0
-texture_margin_top = 40.0
-texture_margin_right = 40.0
-texture_margin_bottom = 40.0
+[ext_resource type="StyleBox" uid="uid://xxbgfc74be4f" path="res://assets/ui/loss_panel.tres" id="3_wljha"]
 
 [node name="SettingsMenu" type="Control" unique_id=424313563]
 process_mode = 3
@@ -42,7 +35,7 @@ script = ExtResource("2_wljha")
 [node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=676413486]
 custom_minimum_size = Vector2(600, 500)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_kajn4")
+theme_override_styles/panel = ExtResource("3_wljha")
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel" unique_id=456285634]
 layout_mode = 2

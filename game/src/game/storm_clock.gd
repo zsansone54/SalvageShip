@@ -81,6 +81,7 @@ func _show_loss_menu() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", preload("res://assets/ui/loss_panel.tres"))
 	panel.custom_minimum_size = Vector2(460, 0)
 	center.add_child(panel)
 
@@ -97,11 +98,17 @@ func _show_loss_menu() -> void:
 	title.text = "Sandstorm Hit"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 34)
+	var title_strip := StyleBoxFlat.new()
+	title_strip.bg_color = Color("#343C49")
+	title_strip.content_margin_top = 8.0
+	title_strip.content_margin_bottom = 8.0
+	title.add_theme_stylebox_override("normal", title_strip)
 	content.add_child(title)
 
 	var message := Label.new()
 	message.text = "Your ship was not repaired in time."
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	message.add_theme_color_override("font_color", Color("#182537"))
 	content.add_child(message)
 
 	var retry := Button.new()

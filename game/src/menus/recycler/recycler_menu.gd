@@ -57,7 +57,8 @@ func populate_inventory_list() -> void:
 			details = "%d Credits" % value
 
 		var item_label := Label.new()
-		item_label.text = "%s x%d — %s" % [
+		item_label.add_theme_color_override("font_color", Color("#182537"))
+		item_label.text = "%s (%d) — %s" % [
 			item_data["display_name"],
 			quantity,
 			details
@@ -66,6 +67,7 @@ func populate_inventory_list() -> void:
 
 	if item_counts.is_empty():
 		var empty_label := Label.new()
+		empty_label.add_theme_color_override("font_color", Color("#182537"))
 		empty_label.text = "No salvage stored."
 		inventory_list.add_child(empty_label)
 
