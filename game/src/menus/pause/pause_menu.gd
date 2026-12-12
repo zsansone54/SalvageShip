@@ -113,5 +113,5 @@ func _on_return_to_menu_button_pressed() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().change_scene_to_file(
-		"res://src/menus/main_menu/MainMenu.tscn"
+		"res://src/menus/main_menu/main_menu.tscn"
 	)

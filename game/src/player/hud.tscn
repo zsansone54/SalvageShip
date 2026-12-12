@@ -7,14 +7,29 @@
 [ext_resource type="PackedScene" uid="uid://h8dujebldxpe" path="res://src/menus/pause/pause_menu.tscn" id="5_07ufa"]
 [ext_resource type="PackedScene" uid="uid://c045plq6ienwu" path="res://src/menus/tutorial/tutorial_popup.tscn" id="6_2e5d7"]
 [ext_resource type="PackedScene" uid="uid://bhtw3kypyhc0t" path="res://src/menus/win_menu/win_menu.tscn" id="7_gqcuq"]
-[ext_resource type="Script" uid="uid://dey0yxwl2s0j4" path="res://src/menus/win_menu/win_menu.gd" id="8_5m2wo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5oem"]
+bg_color = Color(0.1254902, 0.16862746, 0.22352941, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_75iyl"]
+bg_color = Color(0.16078432, 0.72156864, 0.8392157, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="HUD" type="CanvasLayer" unique_id=833562857]
 script = ExtResource("1_18dsp")
 
 [node name="TopHud" type="VBoxContainer" parent="." unique_id=1823809581]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 59.999985
+offset_bottom = 114.0
 
 [node name="CreditsLabel" type="Label" parent="TopHud" unique_id=1777469295]
 layout_mode = 2
@@ -64,6 +79,8 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
+theme_override_styles/background = SubResource("StyleBoxFlat_o5oem")
+theme_override_styles/fill = SubResource("StyleBoxFlat_75iyl")
 show_percentage = false
 
 [node name="RecyclerMenu" parent="." unique_id=587058442 instance=ExtResource("3_fjovf")]
@@ -75,4 +92,3 @@ show_percentage = false
 [node name="TutorialPopup" parent="." unique_id=1556983733 instance=ExtResource("6_2e5d7")]
 
 [node name="WinMenu" parent="." unique_id=1188925204 instance=ExtResource("7_gqcuq")]
-script = ExtResource("8_5m2wo")

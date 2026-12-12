@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dmkslkafwuoq2"]
 
-[ext_resource type="Script" uid="uid://csyuv7c6ots23" path="res://src/menus/main_menu/main_menu.gd" id="1_db53k"]
-[ext_resource type="PackedScene" uid="uid://bmb7an6wf6nsu" path="res://src/menus/settings/settings_menu.tscn" id="2_dv2yi"]
+[ext_resource type="Script" uid="uid://csyuv7c6ots23" path="res://src/menus/main_menu/main_menu.gd" id="1_d6buj"]
+[ext_resource type="Texture2D" uid="uid://bqx1oaoow60wx" path="res://assets/ui/main_menu_background.webp" id="2_dyfjk"]
+[ext_resource type="PackedScene" uid="uid://bmb7an6wf6nsu" path="res://src/menus/settings/settings_menu.tscn" id="3_qgu1m"]
 
 [node name="MainMenu" type="Control" unique_id=925137742]
 layout_mode = 3
@@ -10,7 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_db53k")
+script = ExtResource("1_d6buj")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1025157094]
 layout_mode = 1
@@ -20,6 +21,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.07829786, 0.12836987, 0.26123297, 1)
+
+[node name="CraterImage" type="TextureRect" parent="Background" unique_id=1787291312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dyfjk")
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=706859354]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.101960786, 0.1882353, 0.24705882)
 
 [node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=1287527738]
 layout_mode = 1
@@ -92,7 +111,7 @@ offset_right = 561.0
 grow_vertical = 0
 text = "version 0.1"
 
-[node name="SettingsMenu" parent="." unique_id=424313563 instance=ExtResource("2_dv2yi")]
+[node name="SettingsMenu" parent="." unique_id=424313563 instance=ExtResource("3_qgu1m")]
 visible = false
 layout_mode = 1
 

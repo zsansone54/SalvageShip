@@ -169,6 +169,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06256437, 1.0109024, 11.662
 [node name="Recycler" type="StaticBody3D" parent="." unique_id=721818163 groups=["recycler"]]
 transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -3.4640372, 0.015509009, 11.242112)
 script = ExtResource("4_vhj4k")
+recycle_time = 0.1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Recycler" unique_id=300611831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23762512, 0.1939621, 0)
@@ -197,6 +198,7 @@ bus = &"SFX"
 [node name="Replicator" type="StaticBody3D" parent="." unique_id=795739755 groups=["replicator"]]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 3.5047083, -0.013154119, 11.1348095)
 script = ExtResource("5_okkyg")
+replicate_time = 0.1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Replicator" unique_id=682657196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23762512, 0.6094208, 0)
