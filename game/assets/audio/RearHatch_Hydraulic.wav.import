@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://lp6d7aog6xl8"
-path="res://.godot/imported/RearHatch_Hydraulic.wav-34dc822046c6b9d76fb2582694ee0997.sample"
+path="res://.godot/imported/RearHatch_Hydraulic.wav-7d57c69a0cb6fc97ffbb3d55500347ef.sample"
 
 [deps]
 
-source_file="res://assets/custom/rear_hatch/RearHatch_Hydraulic.wav"
-dest_files=["res://.godot/imported/RearHatch_Hydraulic.wav-34dc822046c6b9d76fb2582694ee0997.sample"]
+source_file="res://assets/audio/RearHatch_Hydraulic.wav"
+dest_files=["res://.godot/imported/RearHatch_Hydraulic.wav-7d57c69a0cb6fc97ffbb3d55500347ef.sample"]
 
 [params]
 

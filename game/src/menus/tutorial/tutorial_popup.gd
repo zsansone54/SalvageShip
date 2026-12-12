@@ -7,12 +7,17 @@ const SETTINGS_PATH := "user://settings.cfg"
 const PAGES: Array[Dictionary] = [
 	{
 		"title": "Beat the Sandstorm",
-		"message": "Recover an Engine Service Cartridge from the wreck and install it in your cockpit before the storm hits. You have 10 minutes. The clock starts when you close this guide."
+		"message": "Your ship has crashed landed near one of your companies' crashed cargo ships. You need a piece of it's engine to leave the planet and get home. Unfortunately, a terrible sandstorm is approaching which will spell certain doom if you get caught in it. Obtain this piece in the 10 minutes before the storm reaches your location!"
 	},
 	{
-		"title": "Start With Loose Salvage",
-		"message": "WASD to move, mouse to look. Hold E to collect loose salvage. Tap E at the amber hatch button to open the door.\n\nTry collecting something aboard your ship first. The Recycler pays credits for salvage, and the Replicator sells upgrades."
+		"title": "Credits",
+		"message": "The company you intern for has graciously decided to provide you with the tools needed to salvage through the wrecked ship. However, this comes at a cost. Begin by selling off some of the things in your ship and buy upgrades to get off the planet!"
+	},
+	{
+		"title": "Movement and Interaction",
+		"message": "WASD to move, mouse to look. Hold E to collect loose salvage. This tutorial can be viewed again at any time by pressing the open tutorial button on the pause menu (esc)"
 	}
+	
 ]
 
 @onready var content_container := \

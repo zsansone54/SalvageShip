@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bue8cc7q8mkne"
-path="res://.godot/imported/RearHatchButton.glb-dcb813b119a00a8d3eeb85a5dbe35345.scn"
+uid="uid://c6c424qat354k"
+path="res://.godot/imported/RearHatch.glb-3187fca7608f56bfd34493588f54e17a.scn"
 
 [deps]
 
-source_file="res://assets/custom/rear_hatch/RearHatchButton.glb"
-dest_files=["res://.godot/imported/RearHatchButton.glb-dcb813b119a00a8d3eeb85a5dbe35345.scn"]
+source_file="res://assets/custom/RearHatch.glb"
+dest_files=["res://.godot/imported/RearHatch.glb-3187fca7608f56bfd34493588f54e17a.scn"]
 
 [params]
 

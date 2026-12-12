@@ -12,6 +12,8 @@ var station_animation: AnimationPlayer
 var is_closing := false
 var level_labels: Array[Label] = []
 var purchase_buttons: Array[Button] = []
+var _unaffordable_style: StyleBoxFlat
+var _owned_style: StyleBoxFlat
 
 
 func _ready() -> void:
@@ -55,7 +57,8 @@ func _build_upgrade_rows() -> void:
 	var normal_style := _make_purchase_style(Color("#C1DDE8"), Color("#668794"))
 	var hover_style := _make_purchase_style(Color("#A5D9EC"), Color("#307E9D"))
 	var pressed_style := _make_purchase_style(Color("#89B9CD"), Color("#30677D"))
-	var disabled_style := _make_purchase_style(Color("#B8C0CC"), Color("#8994A4"))
+	_unaffordable_style = _make_purchase_style(Color("#B8C0CC"), Color("#8994A4"))
+	_owned_style = _make_purchase_style(Color("#BBD9C5"), Color("#5A8A70"))
 	var focus_style := _make_purchase_style(Color.TRANSPARENT, Color("#187A9D"))
 	focus_style.draw_center = false
 
@@ -108,7 +111,7 @@ func _build_upgrade_rows() -> void:
 		button.add_theme_stylebox_override("hover", hover_style)
 		button.add_theme_stylebox_override("pressed", pressed_style)
 		button.add_theme_stylebox_override("hover_pressed", pressed_style)
-		button.add_theme_stylebox_override("disabled", disabled_style)
+		button.add_theme_stylebox_override("disabled", _unaffordable_style)
 		button.add_theme_stylebox_override("focus", focus_style)
 
 		button.pressed.connect(_on_purchase_button_pressed.bind(upgrade_id))
@@ -149,7 +152,11 @@ func refresh_menu() -> void:
 		if level >= costs.size():
 			button.text = "Owned" if costs.size() == 1 else "Max Level"
 			button.disabled = true
+			button.add_theme_stylebox_override("disabled", _owned_style)
+			button.add_theme_color_override("font_disabled_color", Color("#204733"))
 		else:
+			button.add_theme_stylebox_override("disabled", _unaffordable_style)
+			button.add_theme_color_override("font_disabled_color", TEXT_MUTED)
 			var cost: int = costs[level]
 			button.text = "%d Credits" % cost
 			button.disabled = GameManager.credits < cost

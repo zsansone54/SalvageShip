@@ -7,6 +7,7 @@ extends Control
 @onready var close_button = $CenterContainer/Panel/MarginContainer/VBoxContainer/ButtonRow/CloseButton
 
 var station_animation: AnimationPlayer
+var is_closing := false
 
 
 func _ready() -> void:
@@ -26,11 +27,16 @@ func open_menu(animation: AnimationPlayer = null) -> void:
 
 
 func close_menu() -> void:
-	var close_tween = slide_container.slide_out()
+	if not visible or is_closing:
+		return
+
+	is_closing = true
+	var close_tween: Tween = slide_container.slide_out()
 	await close_tween.finished
 
 	hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	is_closing = false
 
 
 func populate_inventory_list() -> void:

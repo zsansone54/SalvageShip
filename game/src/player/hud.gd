@@ -66,7 +66,11 @@ func open_replicator_menu(animation: AnimationPlayer = null) -> void:
 
 
 func toggle_pause_menu() -> void:
-	if recycler_menu.visible or replicator_menu.visible:
+	if recycler_menu.visible:
+		recycler_menu.close_menu()
+		return
+	if replicator_menu.visible:
+		replicator_menu.close_menu()
 		return
 
 	if pause_menu.visible:

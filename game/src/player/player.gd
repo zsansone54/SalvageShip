@@ -27,6 +27,7 @@ var hold_progress: float = 0.0
 
 
 func _ready() -> void:
+	interaction_raycast.add_exception(self)
 	_pickup_audio = _make_sfx_player("PickupSFX", -3.0)
 	_pickup_audio.stream = PICKUP_SFX
 	_tool_audio = _make_sfx_player("ToolSFX", -4.0)
