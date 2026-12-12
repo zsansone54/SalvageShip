@@ -6,8 +6,9 @@ There also seems to have been an update to the windows 11 Smart App Control whic
 All assets used for the game are located in game/assets.
 
 The crosshair assets and placeholder assets were made by Kenney (links below), which are free for use
-The current ship assets were made by me and touched up using my USC ChatGPT account.
+The ship assets were made by me and touched up using my USC ChatGPT account.
 Most of the salvageable and other assets were prototyped by me and finished and refined by my USC ChatGPT account.
+The sounds that do no not come from the below links were also generated with my USC ChatGPT acount.
 
 ChatGPT was also used to explain certain concepts and help with learning the way 3D works in godot, debugged, and provided guidance on how to implement certain features I had trouble with.
 
