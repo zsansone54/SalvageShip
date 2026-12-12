@@ -29,7 +29,7 @@ func _continue_exploring() -> void:
 func _return_to_main_menu() -> void:
 	var tree := get_tree()
 	var error := tree.change_scene_to_file(
-		"res://src/menus/main_menu/MainMenu.tscn"
+		"res://src/menus/main_menu/main_menu.tscn"
 	)
 	if error == OK:
 		tree.paused = false
